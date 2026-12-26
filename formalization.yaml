@@ -1,0 +1,781 @@
+version: "v0.4"
+project:
+  name: Nonattainment of the Normalized Supremum for Minimum Total Dominating Sets in Forests
+  description: >-
+    One edge between two copies improves every normalized value above one.
+    The proofs include bounds, an equivalent one-vertex relaxation and
+    a finite tree approximation theorem.
+  authors: [Jin Xu]
+  responsible_maintainers: [Jin Xu]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C69, 05C05, 05C30]
+sources:
+  - title: Nonattainment of the Normalized Supremum for Minimum Total Dominating Sets in Forests
+    type: paper
+    id: 10.5281/zenodo.25646019
+    location: https://doi.org/10.5281/zenodo.25646019
+    relationship: formalizes
+    authors: [Jin Xu]
+    note: >-
+      This repository includes the proof development from version v1 with module
+      headers, public visibility and seven explicit consequences of the proof.
+status:
+  scope: >-
+    All 19 result groups in Sections 1 through 6. The main supremum ranges
+    over nonempty forests without isolates. The approximation bound holds
+    for every positive integer k and every maximizing tree through the cutoff
+    1500(3k+8). Challenge contains the full statements.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Literature review, derivations, constructions, Lean proofs, experiments,
+        writing, diagram and mechanical verification setup. Lean 4.37.1, Mathlib
+        and all other Lean dependencies are pinned.
+  notes: Jin Xu selected the problem and set the research objectives.
+fidelity:
+  divergences: >-
+    The development uses score = log lambda and L = log S. Forest.normalize
+    proves the conversion to real powers. Graphs live on finite types. A feasible
+    total dominating set and positive minimum size exclude isolates and empty
+    graphs. The separate Challenge specifies the statements with placeholders.
+    The experimental searches contribute no assumptions to the proof.
+review:
+  status: agent-reviewed
+  notes: Local type comparison, replay and axiom audit by OpenAI Codex.
+alignment:
+  namespace: Forest
+  statements:
+    - source: "Theorem 1.1, proof"
+      lean: Forest.DoubleHub.acyclic
+      module: Forest.Example
+      status: proved
+    - source: "Theorem 1.1, proof"
+      lean: Forest.DoubleHub.left_ok
+      module: Forest.Example
+      status: proved
+    - source: "Theorem 1.1, proof"
+      lean: Forest.DoubleHub.multiplicity
+      module: Forest.Example
+      status: proved
+    - source: "Theorem 1.1, proof"
+      lean: Forest.DoubleHub.packed
+      module: Forest.Example
+      status: proved
+    - source: "Theorem 1.1, proof"
+      lean: Forest.DoubleHub.right_ok
+      module: Forest.Example
+      status: proved
+    - source: "Theorem 1.1, proof"
+      lean: Forest.DoubleHub.sides
+      module: Forest.Example
+      status: proved
+    - source: "Proposition 4.2 and Theorem 1.2, (3)"
+      lean: Forest.FourLeg.acyclic
+      module: Forest.Lower
+      status: proved
+    - source: "Proposition 4.2 and Theorem 1.2, (3)"
+      lean: Forest.FourLeg.admissible
+      module: Forest.Lower
+      status: proved
+    - source: "Proposition 4.2 and Theorem 1.2, (3)"
+      lean: Forest.FourLeg.connected
+      module: Forest.Lower
+      status: proved
+    - source: "Proposition 4.2 and Theorem 1.2, (3)"
+      lean: Forest.FourLeg.decomposition
+      module: Forest.Lower
+      status: proved
+    - source: "Proposition 4.2 and Theorem 1.2, (3)"
+      lean: Forest.FourLeg.family_count
+      module: Forest.Lower
+      status: proved
+    - source: "Proposition 4.2 and Theorem 1.2, (3)"
+      lean: Forest.FourLeg.forced
+      module: Forest.Lower
+      status: proved
+    - source: "Proposition 4.2 and Theorem 1.2, (3)"
+      lean: Forest.FourLeg.marked_not_free
+      module: Forest.Lower
+      status: proved
+    - source: "Proposition 4.2 and Theorem 1.2, (3)"
+      lean: Forest.FourLeg.minimum
+      module: Forest.Lower
+      status: proved
+    - source: "Proposition 4.2 and Theorem 1.2, (3)"
+      lean: Forest.FourLeg.multiplicity
+      module: Forest.Lower
+      status: proved
+    - source: "Proposition 4.2 and Theorem 1.2, (3)"
+      lean: Forest.FourLeg.ordinary
+      module: Forest.Lower
+      status: proved
+    - source: "Proposition 4.2 and Theorem 1.2, (3)"
+      lean: Forest.FourLeg.ordinary_count
+      module: Forest.Lower
+      status: proved
+    - source: "Proposition 4.2 and Theorem 1.2, (3)"
+      lean: Forest.FourLeg.packed
+      module: Forest.Lower
+      status: proved
+    - source: "Proposition 4.2 and Theorem 1.2, (3)"
+      lean: Forest.FourLeg.relaxed_count
+      module: Forest.Lower
+      status: proved
+    - source: "Proposition 4.2 and Theorem 1.2, (3)"
+      lean: Forest.FourLeg.two_forced
+      module: Forest.Lower
+      status: proved
+    - source: "Proposition 4.2 and Theorem 1.2, (3)"
+      lean: Forest.FourLeg.valid
+      module: Forest.Lower
+      status: proved
+    - source: "Theorem 1.1, first part"
+      lean: Forest.Glue.copies_acyclic
+      module: Forest.Bridge
+      status: proved
+    - source: "Theorem 1.1, first part"
+      lean: Forest.Glue.copies_separate
+      module: Forest.Bridge
+      status: proved
+    - source: "Theorem 1.1, first part"
+      lean: Forest.Glue.joined_acyclic
+      module: Forest.Bridge
+      status: proved
+    - source: "Theorem 1.1, first part"
+      lean: Forest.Glue.joined_connected
+      module: Forest.Bridge
+      status: proved
+    - source: "Theorem 1.1, first part"
+      lean: Forest.Glue.joined_extra
+      module: Forest.Bridge
+      status: proved
+    - source: "Theorem 1.1, first part"
+      lean: Forest.Glue.joined_pack
+      module: Forest.Bridge
+      status: proved
+    - source: "Theorem 1.1, first part"
+      lean: Forest.Glue.joined_solutions
+      module: Forest.Bridge
+      status: proved
+    - source: "Theorem 1.1, first part"
+      lean: Forest.Glue.lift_reach
+      module: Forest.Bridge
+      status: proved
+    - source: "Theorem 1.1, first part"
+      lean: Forest.Glue.outside_solution
+      module: Forest.Bridge
+      status: proved
+    - source: "Theorem 1.1, first part"
+      lean: Forest.Glue.packing_bound
+      module: Forest.Bridge
+      status: proved
+    - source: "Section 1, (1)"
+      lean: Forest.HasStats.facts
+      module: Forest.Main
+      status: proved
+    - source: "Section 1, (1)"
+      lean: Forest.HasStats.two_le
+      module: Forest
+      status: proved
+    - source: "Theorem 1.2, (2) and (3), upper bounds"
+      lean: Forest.L_bounds
+      module: Forest.Main
+      status: proved
+    - source: "Lemma 6.1"
+      lean: Forest.Sep.balanced
+      module: Forest.Separator
+      status: proved
+    - source: "Theorem 1.3, (4)"
+      lean: Forest.Sep.best
+      module: Forest.Finite
+      status: proved
+    - source: "Section 6, (12)\u2013(14)"
+      lean: Forest.Sep.budget
+      module: Forest.Finite
+      status: proved
+    - source: "Section 6, (12)\u2013(14)"
+      lean: Forest.Sep.compact
+      module: Forest.Loss
+      status: proved
+    - source: "Lemma 6.2, boundary conditions"
+      lean: Forest.Sep.congr_family
+      module: Forest.Trace
+      status: proved
+    - source: "Section 6, (12)\u2013(14)"
+      lean: Forest.Sep.cost
+      module: Forest.Loss
+      status: proved
+    - source: "Section 6, (12)\u2013(14)"
+      lean: Forest.Sep.cut_loss
+      module: Forest.Loss
+      status: proved
+    - source: "Lemma 6.1"
+      lean: Forest.Sep.cut_sum
+      module: Forest.Separator
+      status: proved
+    - source: "Lemma 6.2, product inequality"
+      lean: Forest.Sep.divide
+      module: Forest.Cut
+      status: proved
+    - source: "Lemma 6.2, boundary conditions"
+      lean: Forest.Sep.drop_lift
+      module: Forest.Pins
+      status: proved
+    - source: "Lemma 6.2, product inequality"
+      lean: Forest.Sep.factor
+      module: Forest.Trace
+      status: proved
+    - source: "Section 6, (12)\u2013(14)"
+      lean: Forest.Sep.finite_upper
+      module: Forest.Finite
+      status: proved
+    - source: "Lemma 6.1"
+      lean: Forest.Sep.flip
+      module: Forest.Separator
+      status: proved
+    - source: "Lemma 6.2, boundary conditions"
+      lean: Forest.Sep.force
+      module: Forest.Pins
+      status: proved
+    - source: "Lemma 6.2, boundary conditions"
+      lean: Forest.Sep.forest_leaf
+      module: Forest.Pins
+      status: proved
+    - source: "Lemma 6.2, product inequality"
+      lean: Forest.Sep.halve
+      module: Forest.Cut
+      status: proved
+    - source: "Lemma 6.2, boundary conditions"
+      lean: Forest.Sep.in_lift
+      module: Forest.Pins
+      status: proved
+    - source: "Lemma 6.2, boundary conditions"
+      lean: Forest.Sep.leaf_dom
+      module: Forest.Pins
+      status: proved
+    - source: "Section 6, (12)\u2013(14)"
+      lean: Forest.Sep.log_power
+      module: Forest.Finite
+      status: proved
+    - source: "Lemma 6.2, boundary conditions"
+      lean: Forest.Sep.ordinary
+      module: Forest.Pins
+      status: proved
+    - source: "Lemma 6.2, product inequality"
+      lean: Forest.Sep.orient
+      module: Forest.Cut
+      status: proved
+    - source: "Lemma 6.2, boundary conditions"
+      lean: Forest.Sep.out_lift
+      module: Forest.Pins
+      status: proved
+    - source: "Lemma 6.2, boundary conditions"
+      lean: Forest.Sep.pinned_side
+      module: Forest.Trace
+      status: proved
+    - source: "Lemma 6.2, boundary conditions"
+      lean: Forest.Sep.plain_side
+      module: Forest.Trace
+      status: proved
+    - source: "Lemma 6.2, boundary conditions"
+      lean: Forest.Sep.restrict_family
+      module: Forest.Trace
+      status: proved
+    - source: "Section 6, (12)\u2013(14)"
+      lean: Forest.Sep.seed
+      module: Forest.Finite
+      status: proved
+    - source: "Lemma 6.2, boundary conditions"
+      lean: Forest.Sep.side_iff
+      module: Forest.Trace
+      status: proved
+    - source: "Lemma 6.2, boundary conditions"
+      lean: Forest.Sep.size_lift
+      module: Forest.Pins
+      status: proved
+    - source: "Lemma 6.2, boundary conditions"
+      lean: Forest.Sep.supplied_side
+      module: Forest.Trace
+      status: proved
+    - source: "Section 6, (12)\u2013(14)"
+      lean: Forest.Sep.tangent
+      module: Forest.Loss
+      status: proved
+    - source: "Lemma 6.1"
+      lean: Forest.Sep.twig
+      module: Forest.Separator
+      status: proved
+    - source: "Lemma 6.2, boundary conditions"
+      lean: Forest.Sep.waive
+      module: Forest.Pins
+      status: proved
+    - source: "Lemma 6.2, boundary conditions"
+      lean: Forest.Sep.weight
+      module: Forest.Trace
+      status: proved
+    - source: "Section 1, (5)"
+      lean: Forest.Split.combine_card
+      module: Forest.Components
+      status: proved
+    - source: "Section 1, (5)"
+      lean: Forest.Split.combine_cut
+      module: Forest.Components
+      status: proved
+    - source: "Section 1, (5)"
+      lean: Forest.Split.combine_dom
+      module: Forest.Components
+      status: proved
+    - source: "Section 1, (5)"
+      lean: Forest.Split.count_product
+      module: Forest.Components
+      status: proved
+    - source: "Section 1, (5)"
+      lean: Forest.Split.cut_card
+      module: Forest.Components
+      status: proved
+    - source: "Section 1, (5)"
+      lean: Forest.Split.cut_combine
+      module: Forest.Components
+      status: proved
+    - source: "Section 1, (5)"
+      lean: Forest.Split.cut_dom
+      module: Forest.Components
+      status: proved
+    - source: "Section 1, (5)"
+      lean: Forest.Split.mem_cut
+      module: Forest.Components
+      status: proved
+    - source: "Section 1, (5)"
+      lean: Forest.Split.positive_size
+      module: Forest.Components
+      status: proved
+    - source: "Section 1, (5)"
+      lean: Forest.Split.reduce_size
+      module: Forest.Components
+      status: proved
+    - source: "Section 1, (5)"
+      lean: Forest.Split.score_product
+      module: Forest.Components
+      status: proved
+    - source: "Section 1, (5)"
+      lean: Forest.Split.split_min
+      module: Forest.Components
+      status: proved
+    - source: "Section 1, (5)"
+      lean: Forest.Split.tangent
+      module: Forest.Components
+      status: proved
+    - source: "Lemma 3.1"
+      lean: Forest.adj_sum_swap
+      module: Forest.EdgeCount
+      status: proved
+    - source: "Theorem 1.3, (4)"
+      lean: Forest.any_best_tree
+      module: Solution
+      status: proved
+    - source: "Lemma 2.2"
+      lean: Forest.block_budget
+      module: Forest.Counting
+      status: proved
+    - source: "Lemma 2.2"
+      lean: Forest.block_card_eq_degree
+      module: Forest.Counting
+      status: proved
+    - source: "Lemma 2.2"
+      lean: Forest.block_pos
+      module: Forest.Counting
+      status: proved
+    - source: "Theorem 1.2, (2) and (3), upper bounds"
+      lean: Forest.bounded
+      module: Forest.Main
+      status: proved
+    - source: "Lemma 3.2"
+      lean: Forest.branchLabel_const
+      module: Forest.Hole
+      status: proved
+    - source: "Lemma 3.2"
+      lean: Forest.branchLabel_inj
+      module: Forest.Hole
+      status: proved
+    - source: "Lemma 3.2"
+      lean: Forest.branch_injective
+      module: Forest.Hole
+      status: proved
+    - source: "Lemma 3.2"
+      lean: Forest.branch_solutions
+      module: Forest.Hole
+      status: proved
+    - source: "Theorem 1.1, first part"
+      lean: Forest.bridge
+      module: Forest.Bridge
+      status: proved
+    - source: "Theorem 1.1, first part"
+      lean: Forest.bridge_witness
+      module: Forest.Bridge
+      status: proved
+    - source: "Theorem 1.2, (2) and (3), upper bounds"
+      lean: Forest.cap
+      module: Forest.Main
+      status: proved
+    - source: "Lemma 3.1"
+      lean: Forest.choose_neighbours
+      module: Forest.EdgeCount
+      status: proved
+    - source: "Lemma 3.1"
+      lean: Forest.compare_outer_sets
+      module: Forest.EdgeCount
+      status: proved
+    - source: "Lemma 2.2"
+      lean: Forest.core_add_free_le
+      module: Forest.EdgeCount
+      status: proved
+    - source: "Lemma 2.2"
+      lean: Forest.degree_budget
+      module: Forest.Counting
+      status: proved
+    - source: "Theorem 1.2, (2) and last assertions, (11)"
+      lean: Forest.degree_tangent
+      module: Forest.Density
+      status: proved
+    - source: "Theorem 1.2, (2) and last assertions, (11)"
+      lean: Forest.density
+      module: Forest.Escape
+      status: proved
+    - source: "Theorem 1.2, (2) and last assertions, (11)"
+      lean: Forest.density_bound
+      module: Forest.Density
+      status: proved
+    - source: "Theorem 1.2, (2) and last assertions, (11)"
+      lean: Forest.density_positive
+      module: Forest.Density
+      status: proved
+    - source: "Theorem 1.2, (2) and last assertions, (11)"
+      lean: Forest.density_sharp
+      module: Forest.Density
+      status: proved
+    - source: "Theorem 1.2, (2) and last assertions, (11)"
+      lean: Forest.density_sum
+      module: Forest.Density
+      status: proved
+    - source: "Theorem 1.2, (2) and last assertions, (11)"
+      lean: Forest.density_sum_refined
+      module: Forest.Density
+      status: proved
+    - source: "Theorem 1.1, first part"
+      lean: Forest.doubling
+      module: Forest.Main
+      status: proved
+    - source: "Proposition 4.2 and Theorem 1.2, (3)"
+      lean: Forest.endpoints
+      module: Forest
+      status: proved
+    - source: "Theorem 1.3, (4)"
+      lean: Forest.epsilon_tree
+      module: Solution
+      status: proved
+    - source: "Theorem 1.2, (2) and last assertions, (11)"
+      lean: Forest.escape
+      module: Forest.Escape
+      status: proved
+    - source: "Lemma 5.1"
+      lean: Forest.exact_degree_budget
+      module: Solution
+      status: proved
+    - source: "Theorem 1.1, proof"
+      lean: Forest.example19
+      module: Forest.Example
+      status: proved
+    - source: "Lemma 5.1"
+      lean: Forest.excess
+      module: Forest.Degrees
+      status: proved
+    - source: "Lemma 2.1"
+      lean: Forest.exists_pack
+      module: Forest.Packing
+      status: proved
+    - source: "Lemma 2.1"
+      lean: Forest.exists_sparse
+      module: Forest.Packing
+      status: proved
+    - source: "Theorem 4.1, (7) and (8)"
+      lean: Forest.fan
+      module: Forest.Fan
+      status: proved
+    - source: "Theorem 4.1, (7) and (8)"
+      lean: Forest.fan_witness
+      module: Forest.Fan
+      status: proved
+    - source: "Section 1, (1)"
+      lean: Forest.feasible
+      module: Forest.Main
+      status: proved
+    - source: "Lemma 2.2"
+      lean: Forest.few_free
+      module: Forest.Counting
+      status: proved
+    - source: "Theorem 1.2, (2) and last assertions, (11)"
+      lean: Forest.finite_bounds
+      module: Forest.Escape
+      status: proved
+    - source: "Theorem 1.3, (4)"
+      lean: Forest.finite_window
+      module: Forest
+      status: proved
+    - source: "Lemma 3.1"
+      lean: Forest.forest_degree_sum
+      module: Forest.EdgeCount
+      status: proved
+    - source: "Lemma 3.1"
+      lean: Forest.forest_degree_sum_gap
+      module: Forest.EdgeCount
+      status: proved
+    - source: "Lemma 3.1"
+      lean: Forest.free_no_core
+      module: Forest.EdgeCount
+      status: proved
+    - source: "Lemma 3.1"
+      lean: Forest.free_two_neighbours
+      module: Forest.EdgeCount
+      status: proved
+    - source: "Theorem 4.1, (7) and (8)"
+      lean: Forest.gain
+      module: Forest.Main
+      status: proved
+    - source: "Theorem 1.1, first part"
+      lean: Forest.improve
+      module: Forest.Main
+      status: proved
+    - source: "Theorem 4.1, (7) and (8)"
+      lean: Forest.improves_to_relaxed
+      module: Forest
+      status: proved
+    - source: "Lemma 2.2"
+      lean: Forest.log_card_le_sum
+      module: Forest.Counting
+      status: proved
+    - source: "Theorem 1.2, (2) and (3), upper bounds"
+      lean: Forest.log_degree_bound
+      module: Forest.Mean
+      status: proved
+    - source: "Theorem 1.2, (2) and (3), upper bounds"
+      lean: Forest.log_degree_step
+      module: Forest.Mean
+      status: proved
+    - source: "Theorem 4.1, (7) and (8) / Theorem 1.3, (4)"
+      lean: Forest.log_gap
+      module: Forest
+      status: proved
+    - source: "Lemma 2.2"
+      lean: Forest.log_le_sum_of_prod
+      module: Forest.Counting
+      status: proved
+    - source: "Theorem 1.2, (2) and (3), upper bounds"
+      lean: Forest.log_ratio_bound
+      module: Forest.Mean
+      status: proved
+    - source: "Theorem 1.2, (2) and (3), upper bounds"
+      lean: Forest.loss_product
+      module: Solution
+      status: proved
+    - source: "Proposition 4.2 and Theorem 1.2, (3)"
+      lean: Forest.lower
+      module: Forest
+      status: proved
+    - source: "Proposition 4.2 and Theorem 1.2, (3)"
+      lean: Forest.lower_family
+      module: Forest.Lower
+      status: proved
+    - source: "Proposition 4.2 and Theorem 1.2, (3)"
+      lean: Forest.lower_trees
+      module: Forest.Lower
+      status: proved
+    - source: "Theorem 1.2, (2) and (3), upper bounds"
+      lean: Forest.mean_bound
+      module: Forest.Mean
+      status: proved
+    - source: "Theorem 1.2, (2) and (3), upper bounds"
+      lean: Forest.mean_bound_budget
+      module: Forest.Mean
+      status: proved
+    - source: "Theorem 1.2, (2) and (3), upper bounds"
+      lean: Forest.mean_bound_strong
+      module: Forest.Mean
+      status: proved
+    - source: "Lemma 2.2"
+      lean: Forest.mem_block
+      module: Forest.Counting
+      status: proved
+    - source: "Theorem 4.1, (7) and (8)"
+      lean: Forest.mem_relaxed
+      module: Forest.Fan
+      status: proved
+    - source: "Theorem 4.1, (7) and (8)"
+      lean: Forest.mem_rooted
+      module: Forest.Fan
+      status: proved
+    - source: "Section 1, (1)"
+      lean: Forest.mem_sols
+      module: Forest.Basic
+      status: proved
+    - source: "Theorem 1.1, first part"
+      lean: Forest.multiple
+      module: Forest.Main
+      status: proved
+    - source: "Theorem 1.2, (2) and last assertions, (11)"
+      lean: Forest.near_extremizers
+      module: Forest
+      status: proved
+    - source: "Theorem 1.1, nonattainment"
+      lean: Forest.nonattainment
+      module: Forest.Main
+      status: proved
+    - source: "Lemma 5.1"
+      lean: Forest.noncore_adj
+      module: Forest.Degrees
+      status: proved
+    - source: "Section 1, (1) / Theorem 1.3, (4)"
+      lean: Forest.normalize
+      module: Forest
+      status: proved
+    - source: "Theorem 1.1, nonattainment"
+      lean: Forest.normalized_nonattainment
+      module: Forest.Main
+      status: proved
+    - source: "Theorem 4.1, (7) and (8)"
+      lean: Forest.normalized_relaxed_supremum
+      module: Forest
+      status: proved
+    - source: "Theorem 1.1, nonattainment"
+      lean: Forest.normalized_supremum
+      module: Forest.Main
+      status: proved
+    - source: "Section 1, (5)"
+      lean: Forest.normalized_tree_supremum
+      module: Forest.Components
+      status: proved
+    - source: "Theorem 1.2, (2) and (3), upper bounds"
+      lean: Forest.normalized_upper
+      module: Forest
+      status: proved
+    - source: "Lemma 3.1"
+      lean: Forest.not_free_core
+      module: Forest.EdgeCount
+      status: proved
+    - source: "Theorem 1.2, (2) and last assertions, (11)"
+      lean: Forest.order_ratio
+      module: Forest
+      status: proved
+    - source: "Lemma 3.1"
+      lean: Forest.outside
+      module: Forest.EdgeCount
+      status: proved
+    - source: "Lemma 2.1"
+      lean: Forest.pack_cover
+      module: Forest.Packing
+      status: proved
+    - source: "Lemma 2.1"
+      lean: Forest.pack_le
+      module: Forest.Packing
+      status: proved
+    - source: "Lemma 2.1"
+      lean: Forest.pivot
+      module: Forest.Packing
+      status: proved
+    - source: "Theorem 1.2, (2) and (3), upper bounds"
+      lean: Forest.pointwise_loss
+      module: Solution
+      status: proved
+    - source: "Theorem 1.1, proof"
+      lean: Forest.positive_example
+      module: Forest.Main
+      status: proved
+    - source: "Lemma 5.1"
+      lean: Forest.pruning
+      module: Forest.Degrees
+      status: proved
+    - source: "Theorem 4.1, (7) and (8)"
+      lean: Forest.relaxed_bound
+      module: Forest
+      status: proved
+    - source: "Theorem 4.1, (7) and (8)"
+      lean: Forest.relaxed_lub
+      module: Forest
+      status: proved
+    - source: "Theorem 4.1, (7) and (8)"
+      lean: Forest.relaxed_minimum
+      module: Solution
+      status: proved
+    - source: "Theorem 4.1, (7) and (8)"
+      lean: Forest.relaxed_strict
+      module: Forest.Fan
+      status: proved
+    - source: "Theorem 4.1, (7) and (8)"
+      lean: Forest.repeated_bound
+      module: Forest.Main
+      status: proved
+    - source: "Theorem 4.1, (7) and (8)"
+      lean: Forest.rooted_fan
+      module: Forest.Fan
+      status: proved
+    - source: "Theorem 4.1, (7) and (8)"
+      lean: Forest.rooted_step
+      module: Forest.Fan
+      status: proved
+    - source: "Theorem 1.2, (2) and (3), upper bounds"
+      lean: Forest.score_le
+      module: Forest.Main
+      status: proved
+    - source: "Lemma 2.2"
+      lean: Forest.score_le_zero_of_budget
+      module: Forest.Counting
+      status: proved
+    - source: "Lemma 3.2"
+      lean: Forest.selected_image
+      module: Forest.Hole
+      status: proved
+    - source: "Theorem 1.1, first part"
+      lean: Forest.single_edge
+      module: Forest
+      status: proved
+    - source: "Lemma 3.2"
+      lean: Forest.single_hole
+      module: Forest.Hole
+      status: proved
+    - source: "Lemma 2.2"
+      lean: Forest.sols_le_prod_blocks
+      module: Forest.Counting
+      status: proved
+    - source: "Theorem 4.1, (7) and (8)"
+      lean: Forest.sols_subset_relaxed
+      module: Forest.Fan
+      status: proved
+    - source: "Lemma 2.2"
+      lean: Forest.sum_degree_le
+      module: Forest.Counting
+      status: proved
+    - source: "Theorem 1.2, (2) and (3), upper bounds"
+      lean: Forest.sum_log_tangent
+      module: Forest.Mean
+      status: proved
+    - source: "Lemma 2.2"
+      lean: Forest.tight_blocks
+      module: Solution
+      status: proved
+    - source: "Section 1, (5) / Theorem 1.3, (4)"
+      lean: Forest.tree_reduction
+      module: Forest.Components
+      status: proved
+    - source: "Theorem 1.2, (2) and (3), upper bounds"
+      lean: Forest.upper
+      module: Forest.Main
+      status: proved

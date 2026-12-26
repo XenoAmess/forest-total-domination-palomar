@@ -22,7 +22,7 @@ sources:
     authors: [Jin Xu]
     note: >-
       This repository includes the proof development from version v1 with module
-      headers, public visibility and seventeen explicit consequences of the proof.
+      headers, public visibility and eighteen explicit consequences of the proof.
 status:
   scope: >-
     All 19 result groups in Sections 1 through 6. The main supremum ranges
@@ -58,6 +58,10 @@ alignment:
     - source: "Theorem 1.1, proof"
       lean: Forest.DoubleHub.acyclic
       module: Forest.Example
+      status: proved
+    - source: "Theorem 1.1, proof"
+      lean: Forest.DoubleHub.connected
+      module: Solution
       status: proved
     - source: "Theorem 1.1, proof"
       lean: Forest.DoubleHub.left_ok

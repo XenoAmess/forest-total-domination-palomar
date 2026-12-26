@@ -344,4 +344,22 @@ theorem strict_cost {r z : ℝ} (hl : 1 ≤ r) (hu : r ≤ 2916) (hz : z ≤ Rea
   · exact (hlarge hr).trans_lt (cost_constants.2.2.1.trans_le cost_constants.2.2.2)
 
 end Sep
+
+namespace DoubleHub
+
+/-- The 19-vertex witness from the proof of Theorem 1.1 is connected. -/
+theorem connected : tree.Connected := by
+  have hroot (x : Vertex) : tree.Reachable x 0 := by
+    induction x using WellFoundedLT.induction with
+    | ind x ih =>
+      by_cases hx : x = 0
+      · subst x
+        exact .refl _
+      have hl : parent x < x :=
+        (by decide +kernel : ∀ y : Vertex, y ≠ 0 → parent y < y) x hx
+      have hadj : tree.Adj x (parent x) := Or.inl ⟨hl, rfl⟩
+      exact hadj.reachable.trans (ih _ hl)
+  exact (SimpleGraph.connected_iff tree).mpr ⟨fun x y => (hroot x).trans (hroot y).symm, inferInstance⟩
+
+end DoubleHub
 end Forest

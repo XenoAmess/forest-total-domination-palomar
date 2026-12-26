@@ -3,6 +3,7 @@
   "solution_module": "Solution",
   "theorem_names": [
     "Forest.DoubleHub.acyclic",
+    "Forest.DoubleHub.connected",
     "Forest.DoubleHub.left_ok",
     "Forest.DoubleHub.multiplicity",
     "Forest.DoubleHub.packed",

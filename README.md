@@ -6,9 +6,9 @@ For a nonempty forest without isolates, write n for its order, t for its total d
 
 ## Verify
 
-Run `lake exe cache get` and `lake build Challenge Solution` with the pinned Lean toolchain. The two modules compile separately. Challenge imports only Mathlib and marks the 191 statements with placeholders. Solution imports the proof chain. All proofs are independent of the exploratory enumeration.
+Run `lake exe cache get` and `lake build Challenge Solution` with the pinned Lean toolchain. The two modules compile separately. Challenge imports only Mathlib and marks the 192 statements with placeholders. Solution imports the proof chain. All proofs are independent of the exploratory enumeration.
 
-This snapshot gives the 22 first-party modules in the v1 archive public imports and exposes their declarations. It preserves the proof bodies of 116 public and 58 internal theorems. Seventeen further statements make explicit the graph domain, packing counts, the displayed blocks in Figure 1, degree estimates, strict numerical comparisons and finite approximation, including the error corollary and the bound for every maximizing tree.
+This snapshot gives the 22 first-party modules in the v1 archive public imports and exposes their declarations. It preserves the proof bodies of 116 public and 58 internal theorems. Eighteen further statements make explicit the graph domain, connectivity of the double-hub witness, packing counts, the displayed blocks in Figure 1, degree estimates, strict numerical comparisons and finite approximation, including the error corollary and the bound for every maximizing tree.
 
 ## Correspondence
 
@@ -21,7 +21,7 @@ The score is log λ and L is log S. Theorems `Forest.normalize` and `Forest.norm
 | E | Lemma 3.1 | `free_two_neighbours`, `forest_degree_sum_gap`, `outside`, `forest_degree_sum`, `adj_sum_swap`, `choose_neighbours`, `free_no_core`, `not_free_core`, `compare_outer_sets` |
 | H | Lemma 3.2 | `single_hole`, `branch_injective`, `branchLabel_inj`, `branchLabel_const`, `branch_solutions`, `selected_image` |
 | B | Theorem 1.1, first part | `Glue.joined_acyclic`, `Glue.joined_connected`, `Glue.joined_pack`, `bridge_witness`, `single_edge`, `improve`, `doubling`, `Glue.lift_reach`, `Glue.copies_separate`, `Glue.copies_acyclic`, `Glue.packing_bound`, `Glue.joined_solutions`, `Glue.joined_extra`, `Glue.outside_solution`, `bridge`, `multiple` |
-| W | Theorem 1.1, proof | `DoubleHub.acyclic`, `DoubleHub.packed`, `DoubleHub.multiplicity`, `example19`, `positive_example`, `DoubleHub.sides`, `DoubleHub.left_ok`, `DoubleHub.right_ok` |
+| W | Theorem 1.1, proof | `DoubleHub.acyclic`, `DoubleHub.packed`, `DoubleHub.multiplicity`, `example19`, `positive_example`, `DoubleHub.sides`, `DoubleHub.left_ok`, `DoubleHub.right_ok`, `DoubleHub.connected` |
 | D | Lemma 5.1 | `pruning`, `noncore_adj`, `excess`, `exact_degree_budget` |
 | U | Theorem 1.2, (2) and (3), upper bounds | `log_degree_bound`, `mean_bound_strong`, `upper`, `normalized_upper`, `cap`, `bounded`, `log_ratio_bound`, `log_degree_step`, `sum_log_tangent`, `mean_bound_budget`, `mean_bound`, `score_le`, `L_bounds`, `loss_product`, `pointwise_loss`, `degree_step_ratio` |
 | N | Theorem 1.1, nonattainment | `nonattainment`, `normalized_supremum`, `normalized_nonattainment` |

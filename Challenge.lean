@@ -818,6 +818,9 @@ theorem strict_cost {r z : ℝ} (hl : 1 ≤ r) (hu : r ≤ 2916) (hz : z ≤ Rea
     log 4 + 2*z + log r - 1 + 3/r < 10 ∧
     (3 ≤ r → log 4 + 2*z + log r - 1 + 3/r ≤ log (4*2916*sqrt (9/5))) := by sorry
 end Sep
+namespace DoubleHub
+theorem connected : tree.Connected := by sorry
+end DoubleHub
 end Forest
 end
 end

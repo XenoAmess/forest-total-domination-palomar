@@ -199,4 +199,149 @@ theorem pointwise_loss {d : ℕ} (hd : 0 < d) :
   push_cast
   linarith [log_degree_bound hd]
 
+
+/-- The domain restriction in Section 1, in the graph's own vertex type. -/
+theorem positive_minimum_iff :
+    (∃ u, 0 < u ∧ MinSize G u) ↔ Nonempty V ∧ ∀ x, ∃ y, G.Adj x y := by
+  constructor
+  · rintro ⟨u,hu,⟨D,hd,hc⟩,_⟩
+    obtain ⟨x,_⟩ := card_pos.mp (show 0 < D.card by omega)
+    refine ⟨⟨x⟩,fun v => ?_⟩
+    obtain ⟨w,_,hv⟩ := hd v
+    exact ⟨w,hv⟩
+  · rintro ⟨⟨v⟩,h⟩
+    let F : Finset (Finset V) := univ.filter (Dom G)
+    have hf : F.Nonempty := by
+      refine ⟨univ,mem_filter.mpr ⟨mem_univ _,fun x => ?_⟩⟩
+      obtain ⟨y,hy⟩ := h x
+      exact ⟨y,mem_univ _,hy⟩
+    obtain ⟨D,hd,hmin⟩ := F.exists_min_image Finset.card hf
+    have hdom := (mem_filter.mp hd).2
+    obtain ⟨w,hw,_⟩ := hdom v
+    exact ⟨D.card,card_pos.mpr ⟨w,hw⟩,⟨D,hdom,rfl⟩,fun E he =>
+      hmin E (mem_filter.mpr ⟨mem_univ _,he⟩)⟩
+
+theorem component_average {n₁ n₂ t₁ t₂ : ℝ} (h : 0 < t₁) (h' : 0 < t₂) :
+    (2*(n₁+n₂)-(t₁+t₂))/(t₁+t₂) =
+      (t₁*((2*n₁-t₁)/t₁) + t₂*((2*n₂-t₂)/t₂))/(t₁+t₂) := by
+  field_simp
+  ring
+
+theorem few_free_power (ht : MinSize G t) (ht0 : 0 < t) (hp : Pack G P)
+    (hc : P.card = t) (h : 2 * (P ∩ free G t).card ≤ t) :
+    ((sols G t).card : ℝ)^2 ≤ ((2 * (Fintype.card V : ℝ) - t) / t)^t := by
+  have h0 : (0:ℝ) < t := by exact_mod_cast ht0
+  have h1 : (t:ℝ) ≤ Fintype.card V := by exact_mod_cast (feasible ht).1
+  have h2 : (0:ℝ) < (sols G t).card := by exact_mod_cast (feasible ht).2
+  have hb : 0 < (2 * (Fintype.card V : ℝ) - t) / t := div_pos (by linarith) h0
+  have he := few_free ht ht0 hp hc h
+  unfold score at he
+  have hi := (div_le_iff₀ h0).mp (sub_nonpos.mp he)
+  rw [← log_le_log_iff (by positivity) (by positivity),log_pow,log_pow]
+  push_cast
+  linarith
+
+theorem degree_step_ratio {u : ℝ} (h : 3 ≤ u) :
+    4*u^2*(2*u+1) - 3*(u+1)^2*(2*u-1) = (2*u-5)*u^2+3 ∧
+    ((u+1)^2/(2*(u+1)-1)) / (u^2/(2*u-1)) ≤ 4/3 := by
+  refine ⟨by ring,?_⟩
+  have h0 : 0 < u := by linarith
+  have h1 : 0 < 2*u-1 := by linarith
+  have h2 : 0 < 2*(u+1)-1 := by linarith
+  rw [div_le_iff₀ (div_pos (pow_pos h0 2) h1), ← mul_div_assoc, div_le_div_iff₀ h2 h1]
+  linarith [mul_nonneg (show 0 ≤ 2*u-5 by linarith) (sq_nonneg u)]
+
+omit [Fintype V] in
+theorem positive_summand {A R : Finset V} {d : V → ℕ} {n m : ℕ}
+    (ht : 0 < t) (htn : t ≤ n) (hd : ∀ x ∈ R, 0 < d x) (ha : A ⊆ R)
+    (hsize : A.card + R.card ≤ t) (hbudget : ∑ x ∈ R \ A, (d x - 1) ≤ t - 2)
+    (hsum : (∑ x ∈ R, d x) + (t - R.card) ≤ n)
+    (hm : log m ≤ ∑ x ∈ R, log (d x)) (hpos : 0 < score n t m) :
+    let B := (2 * (n:ℝ) - t) / t
+    ∃ x ∈ R \ A, 0 < 2*(d x:ℝ)/sqrt B - 1 - 1/B ∧
+      sqrt B < 2*(d x:ℝ) ∧ 2*(d x:ℝ) ≤ 2*(t:ℝ) := by
+  let B := (2 * (n:ℝ) - t) / t
+  have ht' : 0 < (t:ℝ) := by exact_mod_cast ht
+  have htn' : (t:ℝ) ≤ n := by exact_mod_cast htn
+  have hb : 0 < B := div_pos (by linarith) ht'
+  have hs := lt_of_lt_of_le (mul_pos (by positivity) hpos)
+    (density_sum_refined ht htn hd ha hsize hsum hm)
+  obtain ⟨x,hx,hh⟩ : ∃ x ∈ R \ A, 0 < 2*(d x:ℝ)/sqrt B - 1 - 1/B := by
+    by_contra! h
+    exact hs.not_ge (sum_nonpos h)
+  have hdx := le_trans (single_le_sum (f := fun y => d y - 1) (fun _ _ => Nat.zero_le _) hx) hbudget
+  have hh' := (lt_div_iff₀ (Real.sqrt_pos.mpr hb)).mp
+    (show 1 < 2*(d x:ℝ)/sqrt B by linarith [one_div_pos.mpr hb])
+  have hx' : (d x : ℝ) ≤ t := by exact_mod_cast (show d x ≤ t by omega)
+  refine ⟨x,hx,hh,?_,by linarith⟩
+  simpa [B] using hh'
+
+namespace FourLeg
+
+theorem figure_blocks :
+    tree.neighborFinset 1 = {0,2} ∧ tree.neighborFinset 2 = {1,3} ∧
+    tree.neighborFinset 5 = {4,6} ∧ tree.neighborFinset 6 = {5} ∧
+    tree.neighborFinset 8 = {7,9} ∧ tree.neighborFinset 9 = {8} ∧
+    tree.neighborFinset 11 = {10,12} ∧ tree.neighborFinset 12 = {11} := by
+  decide +kernel
+
+theorem central_set :
+    ({1,2,4,5,7,8,10,11} : Finset Vertex) ∈ rooted tree 8 4 ∧
+    (4 : Vertex) ∉ packing ∧ (3 : Vertex) ∉ packing := by
+  rw [mem_rooted,mem_sols]
+  unfold Dom
+  decide +kernel
+
+end FourLeg
+namespace Sep
+
+theorem seed_strict :
+    log 30 < 5 ∧
+    (1:ℝ)/54 < 1 - 100000/101987 - 5/8008 ∧
+    1 - 100000/101987 - 5/8008 < score 13 8 30 - log 30 / 8008 ∧
+    ∃ m, HasStats 13013 8008 m ∧ score 13 8 30 - log 30 / 8008 ≤ score 13013 8008 m := by
+  have hu := log_lt_log (by norm_num : (0:ℝ) < 30) (by norm_num : (30:ℝ) < 2^5)
+  rw [Real.log_pow] at hu
+  push_cast at hu
+  have hu' : log 30 < 5 := by linarith [log_le_sub_one_of_pos (by norm_num : (0:ℝ)<2)]
+  have he := log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 100000/101987)
+  rw [show (100000:ℝ)/101987 = (101987/100000:ℝ)⁻¹ by norm_num, Real.log_inv] at he
+  obtain ⟨m,hm,hs⟩ := lower_family 1000
+  refine ⟨hu',by norm_num,by linarith [lower.1],m,hs,?_⟩
+  have hl := log_power hm
+  unfold score
+  norm_num at hl ⊢
+  linarith
+
+theorem cost_constants :
+    (4:ℝ)^2*(9/5)*2916^2 < (53/20)^20 ∧ (53:ℝ)/20 < (21/20)^20 ∧
+    log (4*2916*sqrt (9/5)) < 200*log (21/20) ∧ 200*log (21/20) ≤ 10 := by
+  have h : (4:ℝ)^2*(9/5)*2916^2 < (53/20)^20 := by norm_num
+  have h' : (53:ℝ)/20 < (21/20)^20 := by norm_num
+  have he : (4*2916*sqrt (9/5:ℝ))^2 < (21/20)^400 := by
+    rw [mul_pow,Real.sq_sqrt (by norm_num),mul_pow,show 400 = 20*20 by decide,pow_mul]
+    rw [mul_right_comm]
+    exact h.trans (pow_lt_pow_left₀ h' (by norm_num) (by decide))
+  have hu := Real.log_lt_log (by positivity) he
+  rw [Real.log_pow,Real.log_pow] at hu
+  push_cast at hu
+  exact ⟨h,h',by linarith,by linarith [log_le_sub_one_of_pos (by norm_num : (0:ℝ)<21/20)]⟩
+
+theorem strict_cost {r z : ℝ} (hl : 1 ≤ r) (hu : r ≤ 2916) (hz : z ≤ Real.log (9/5)/4) :
+    log 4 + 2*z + log r - 1 + 3/r < 10 ∧
+    (3 ≤ r → log 4 + 2*z + log r - 1 + 3/r ≤ log (4*2916*sqrt (9/5))) := by
+  have hlarge (hr : 3 ≤ r) :
+      log 4 + 2*z + log r - 1 + 3/r ≤ log (4*2916*sqrt (9/5)) := by
+    have hd : 3/r ≤ 1 := (div_le_iff₀ (by linarith : 0 < r)).mpr (by linarith)
+    rw [log_mul (by norm_num) (by positivity),log_mul (by norm_num) (by norm_num),log_sqrt (by norm_num)]
+    linarith [Real.log_le_log (show 0 < r by linarith) hu]
+  refine ⟨?_,hlarge⟩
+  rcases le_total r 3 with hr | hr
+  · have hd : 3/r ≤ 3 := (div_le_iff₀ (by linarith : 0 < r)).mpr (by linarith)
+    linarith [Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 4),
+      Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 9/5),
+      Real.log_le_sub_one_of_pos (show 0 < r by linarith)]
+  · exact (hlarge hr).trans_lt (cost_constants.2.2.1.trans_le cost_constants.2.2.2)
+
+end Sep
 end Forest

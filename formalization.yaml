@@ -22,7 +22,7 @@ sources:
     authors: [Jin Xu]
     note: >-
       This repository includes the proof development from version v1 with module
-      headers, public visibility and seven explicit consequences of the proof.
+      headers, public visibility and seventeen explicit consequences of the proof.
 status:
   scope: >-
     All 19 result groups in Sections 1 through 6. The main supremum ranges
@@ -88,6 +88,10 @@ alignment:
       module: Forest.Lower
       status: proved
     - source: "Proposition 4.2 and Theorem 1.2, (3)"
+      lean: Forest.FourLeg.central_set
+      module: Solution
+      status: proved
+    - source: "Proposition 4.2 and Theorem 1.2, (3)"
       lean: Forest.FourLeg.connected
       module: Forest.Lower
       status: proved
@@ -98,6 +102,10 @@ alignment:
     - source: "Proposition 4.2 and Theorem 1.2, (3)"
       lean: Forest.FourLeg.family_count
       module: Forest.Lower
+      status: proved
+    - source: "Proposition 4.2 and Theorem 1.2, (3)"
+      lean: Forest.FourLeg.figure_blocks
+      module: Solution
       status: proved
     - source: "Proposition 4.2 and Theorem 1.2, (3)"
       lean: Forest.FourLeg.forced
@@ -216,6 +224,10 @@ alignment:
       module: Forest.Loss
       status: proved
     - source: "Section 6, (12)\u2013(14)"
+      lean: Forest.Sep.cost_constants
+      module: Solution
+      status: proved
+    - source: "Section 6, (12)\u2013(14)"
       lean: Forest.Sep.cut_loss
       module: Forest.Loss
       status: proved
@@ -295,6 +307,10 @@ alignment:
       lean: Forest.Sep.seed
       module: Forest.Finite
       status: proved
+    - source: "Section 6, (12)\u2013(14)"
+      lean: Forest.Sep.seed_strict
+      module: Solution
+      status: proved
     - source: "Lemma 6.2, boundary conditions"
       lean: Forest.Sep.side_iff
       module: Forest.Trace
@@ -302,6 +318,10 @@ alignment:
     - source: "Lemma 6.2, boundary conditions"
       lean: Forest.Sep.size_lift
       module: Forest.Pins
+      status: proved
+    - source: "Section 6, (12)\u2013(14)"
+      lean: Forest.Sep.strict_cost
+      module: Solution
       status: proved
     - source: "Lemma 6.2, boundary conditions"
       lean: Forest.Sep.supplied_side
@@ -435,6 +455,10 @@ alignment:
       lean: Forest.compare_outer_sets
       module: Forest.EdgeCount
       status: proved
+    - source: "Section 1, (5)"
+      lean: Forest.component_average
+      module: Solution
+      status: proved
     - source: "Lemma 2.2"
       lean: Forest.core_add_free_le
       module: Forest.EdgeCount
@@ -442,6 +466,10 @@ alignment:
     - source: "Lemma 2.2"
       lean: Forest.degree_budget
       module: Forest.Counting
+      status: proved
+    - source: "Theorem 1.2, (2) and (3), upper bounds"
+      lean: Forest.degree_step_ratio
+      module: Solution
       status: proved
     - source: "Theorem 1.2, (2) and last assertions, (11)"
       lean: Forest.degree_tangent
@@ -522,6 +550,10 @@ alignment:
     - source: "Lemma 2.2"
       lean: Forest.few_free
       module: Forest.Counting
+      status: proved
+    - source: "Lemma 2.2"
+      lean: Forest.few_free_power
+      module: Solution
       status: proved
     - source: "Theorem 1.2, (2) and last assertions, (11)"
       lean: Forest.finite_bounds
@@ -698,6 +730,14 @@ alignment:
     - source: "Theorem 1.1, proof"
       lean: Forest.positive_example
       module: Forest.Main
+      status: proved
+    - source: "Section 1, (1)"
+      lean: Forest.positive_minimum_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 1.2, (2) and last assertions, (11)"
+      lean: Forest.positive_summand
+      module: Solution
       status: proved
     - source: "Lemma 5.1"
       lean: Forest.pruning

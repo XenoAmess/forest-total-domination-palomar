@@ -775,6 +775,49 @@ theorem loss_product {V : Type} {A R : Finset V} {d : V → ℕ} {n t m : ℕ}
     (exp (score n t m))^(2*t) ≤ ∏ x ∈ R \ A, (d x : ℝ)^2 / (2 * (d x : ℝ) - 1) := by sorry
 theorem pointwise_loss {d : ℕ} (hd : 0 < d) :
     ((d:ℝ)^2 / (2*(d:ℝ)-1))^2 ≤ (9/5:ℝ)^(d-1) := by sorry
+theorem positive_minimum_iff :
+    (∃ u, 0 < u ∧ MinSize G u) ↔ Nonempty V ∧ ∀ x, ∃ y, G.Adj x y := by sorry
+theorem component_average {n₁ n₂ t₁ t₂ : ℝ} (h : 0 < t₁) (h' : 0 < t₂) :
+    (2*(n₁+n₂)-(t₁+t₂))/(t₁+t₂) =
+      (t₁*((2*n₁-t₁)/t₁) + t₂*((2*n₂-t₂)/t₂))/(t₁+t₂) := by sorry
+theorem few_free_power (ht : MinSize G t) (ht0 : 0 < t) (hp : Pack G P)
+    (hc : P.card = t) (h : 2 * (P ∩ free G t).card ≤ t) :
+    ((sols G t).card : ℝ)^2 ≤ ((2 * (Fintype.card V : ℝ) - t) / t)^t := by sorry
+theorem degree_step_ratio {u : ℝ} (h : 3 ≤ u) :
+    4*u^2*(2*u+1) - 3*(u+1)^2*(2*u-1) = (2*u-5)*u^2+3 ∧
+    ((u+1)^2/(2*(u+1)-1)) / (u^2/(2*u-1)) ≤ 4/3 := by sorry
+omit [Fintype V] in
+theorem positive_summand {A R : Finset V} {d : V → ℕ} {n m : ℕ}
+    (ht : 0 < t) (htn : t ≤ n) (hd : ∀ x ∈ R, 0 < d x) (ha : A ⊆ R)
+    (hsize : A.card + R.card ≤ t) (hbudget : ∑ x ∈ R \ A, (d x - 1) ≤ t - 2)
+    (hsum : (∑ x ∈ R, d x) + (t - R.card) ≤ n)
+    (hm : log m ≤ ∑ x ∈ R, log (d x)) (hpos : 0 < score n t m) :
+    let B := (2 * (n:ℝ) - t) / t
+    ∃ x ∈ R \ A, 0 < 2*(d x:ℝ)/sqrt B - 1 - 1/B ∧
+      sqrt B < 2*(d x:ℝ) ∧ 2*(d x:ℝ) ≤ 2*(t:ℝ) := by sorry
+namespace FourLeg
+theorem figure_blocks :
+    tree.neighborFinset 1 = {0,2} ∧ tree.neighborFinset 2 = {1,3} ∧
+    tree.neighborFinset 5 = {4,6} ∧ tree.neighborFinset 6 = {5} ∧
+    tree.neighborFinset 8 = {7,9} ∧ tree.neighborFinset 9 = {8} ∧
+    tree.neighborFinset 11 = {10,12} ∧ tree.neighborFinset 12 = {11} := by sorry
+theorem central_set :
+    ({1,2,4,5,7,8,10,11} : Finset Vertex) ∈ rooted tree 8 4 ∧
+    (4 : Vertex) ∉ packing ∧ (3 : Vertex) ∉ packing := by sorry
+end FourLeg
+namespace Sep
+theorem seed_strict :
+    log 30 < 5 ∧
+    (1:ℝ)/54 < 1 - 100000/101987 - 5/8008 ∧
+    1 - 100000/101987 - 5/8008 < score 13 8 30 - log 30 / 8008 ∧
+    ∃ m, HasStats 13013 8008 m ∧ score 13 8 30 - log 30 / 8008 ≤ score 13013 8008 m := by sorry
+theorem cost_constants :
+    (4:ℝ)^2*(9/5)*2916^2 < (53/20)^20 ∧ (53:ℝ)/20 < (21/20)^20 ∧
+    log (4*2916*sqrt (9/5)) < 200*log (21/20) ∧ 200*log (21/20) ≤ 10 := by sorry
+theorem strict_cost {r z : ℝ} (hl : 1 ≤ r) (hu : r ≤ 2916) (hz : z ≤ Real.log (9/5)/4) :
+    log 4 + 2*z + log r - 1 + 3/r < 10 ∧
+    (3 ≤ r → log 4 + 2*z + log r - 1 + 3/r ≤ log (4*2916*sqrt (9/5))) := by sorry
+end Sep
 end Forest
 end
 end

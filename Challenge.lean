@@ -11,7 +11,7 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 
 /-! # Minimum total dominating sets in forests
-Statements for https://doi.org/10.5281/zenodo.25646019.
+Statements for https://doi.org/10.5281/zenodo.25757293.
 The score is log λ. L is log S. See README.md for the paper correspondence. -/
 @[expose] public section
 
@@ -73,31 +73,19 @@ variable {V : Type} [Fintype V] {G : SimpleGraph V} {t : ℕ} {P : Finset V}
 def block (G : SimpleGraph V) (x : V) : Finset V := univ.filter (G.Adj x)
 theorem mem_block {x y : V} : y ∈ block G x ↔ G.Adj x y := by sorry
 theorem block_pos (ht : MinSize G t) (x : V) : 0 < (block G x).card := by sorry
-theorem block_budget (ht : MinSize G t) (hp : Pack G P) (hc : P.card = t)
-    {A : Finset V} (ha : A ⊆ P) :
-    (∑ x ∈ A, (block G x).card) + t ≤ Fintype.card V + A.card := by sorry
+theorem block_budget (ht : MinSize G t) (hp : Pack G P) (hc : P.card = t) {A : Finset V} (ha : A ⊆ P) : (∑ x ∈ A, (block G x).card) + t ≤ Fintype.card V + A.card := by sorry
 theorem sols_le_prod_blocks (hp : Pack G P) (hc : P.card = t) :
     (sols G t).card ≤ ∏ x ∈ P ∩ free G t, (block G x).card := by sorry
 theorem block_card_eq_degree [DecidableRel G.Adj] (x : V) :
     (block G x).card = G.degree x := by sorry
-theorem degree_budget [DecidableRel G.Adj] (ht : MinSize G t)
-    (hp : Pack G P) (hc : P.card = t) {A : Finset V} (ha : A ⊆ P) :
-    (∑ x ∈ A, G.degree x) + t ≤ Fintype.card V + A.card := by sorry
-theorem sum_degree_le {V : Type} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj]
-    {t : ℕ} {P : Finset V} (ht : MinSize G t) (hp : Pack G P) (hc : P.card = t) :
-    (∑ p ∈ P ∩ free G t, G.degree p) + (t - (P ∩ free G t).card) ≤ Fintype.card V := by sorry
+theorem degree_budget [DecidableRel G.Adj] (ht : MinSize G t) (hp : Pack G P) (hc : P.card = t) {A : Finset V} (ha : A ⊆ P) : (∑ x ∈ A, G.degree x) + t ≤ Fintype.card V + A.card := by sorry
+theorem sum_degree_le {V : Type} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {t : ℕ} {P : Finset V} (ht : MinSize G t) (hp : Pack G P) (hc : P.card = t) : (∑ p ∈ P ∩ free G t, G.degree p) + (t - (P ∩ free G t).card) ≤ Fintype.card V := by sorry
 omit [Fintype V] in
-theorem log_le_sum_of_prod {A : Finset V} {d : V → ℕ} {m : ℕ}
-    (hm : 0 < m) (hd : ∀ x ∈ A, 0 < d x) (hprod : m ≤ ∏ x ∈ A, d x) :
-    Real.log m ≤ ∑ x ∈ A, Real.log (d x) := by sorry
-theorem log_card_le_sum [DecidableRel G.Adj] (ht : MinSize G t) (hp : Pack G P)
-    (hc : P.card = t) :
-    Real.log (sols G t).card ≤ ∑ p ∈ P ∩ free G t, Real.log (G.degree p) := by sorry
+theorem log_le_sum_of_prod {A : Finset V} {d : V → ℕ} {m : ℕ} (hm : 0 < m) (hd : ∀ x ∈ A, 0 < d x) (hprod : m ≤ ∏ x ∈ A, d x) : Real.log m ≤ ∑ x ∈ A, Real.log (d x) := by sorry
+theorem log_card_le_sum [DecidableRel G.Adj] (ht : MinSize G t) (hp : Pack G P) (hc : P.card = t) : Real.log (sols G t).card ≤ ∑ p ∈ P ∩ free G t, Real.log (G.degree p) := by sorry
 omit [Fintype V] in
 theorem score_le_zero_of_budget {A : Finset V} {d : V → ℕ} {n m : ℕ} (ht : 0 < t) (htn : t ≤ n) (hm : 0 < m) (hd : ∀ x ∈ A, 0 < d x) (hprod : m ≤ ∏ x ∈ A, d x) (hsum : (∑ x ∈ A, d x) + t ≤ n + A.card) (hsize : 2 * A.card ≤ t) : score n t m ≤ 0 := by sorry
-theorem few_free (ht : MinSize G t) (ht0 : 0 < t) (hp : Pack G P)
-    (hc : P.card = t) (h : 2 * (P ∩ free G t).card ≤ t) :
-    score (Fintype.card V) t (sols G t).card ≤ 0 := by sorry
+theorem few_free (ht : MinSize G t) (ht0 : 0 < t) (hp : Pack G P) (hc : P.card = t) (h : 2 * (P ∩ free G t).card ≤ t) : score (Fintype.card V) t (sols G t).card ≤ 0 := by sorry
 end Forest
 end
 end
@@ -143,12 +131,8 @@ variable {V : Type} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj]
   {t : ℕ} {P : Finset V}
 theorem noncore_adj {x y : V} (hx : x ∉ core G t) (hxy : G.Adj x y) :
     2 ≤ G.degree y := by sorry
-theorem excess (hg : G.IsAcyclic) (Q : Finset V) (hne : Q.Nonempty)
-    (hq : ∀ x ∈ Q, x ∉ core G t ∧ 2 ≤ G.degree x) :
-    (∑ x ∈ Q, (G.degree x - 2)) + 2 ≤ (core G t).card := by sorry
-theorem pruning (hg : G.IsAcyclic) (ht : MinSize G t) (hp : Pack G P) (_hc : P.card = t) :
-    ∃ A : Finset V, A ⊆ P ∩ free G t ∧ A.card + (P ∩ free G t).card ≤ t ∧
-      (∑ x ∈ (P ∩ free G t) \ A, (G.degree x - 1)) ≤ t - 2 := by sorry
+theorem excess (hg : G.IsAcyclic) (Q : Finset V) (hne : Q.Nonempty) (hq : ∀ x ∈ Q, x ∉ core G t ∧ 2 ≤ G.degree x) : (∑ x ∈ Q, (G.degree x - 2)) + 2 ≤ (core G t).card := by sorry
+theorem pruning (hg : G.IsAcyclic) (ht : MinSize G t) (hp : Pack G P) (_hc : P.card = t) : ∃ A : Finset V, A ⊆ P ∩ free G t ∧ A.card + (P ∩ free G t).card ≤ t ∧ (∑ x ∈ (P ∩ free G t) \ A, (G.degree x - 1)) ≤ t - 2 := by sorry
 end Forest
 end
 
@@ -208,19 +192,11 @@ def branchLabel (hg : G.IsAcyclic) (b y : V) :
     (G.deleteIncidenceSet b).ConnectedComponent :=
   (G.deleteIncidenceSet b).connectedComponentMk
     (if hg.coloringTwo y = hg.coloringTwo b then b else y)
-theorem branchLabel_inj (hg : G.IsAcyclic) {y z : V}
-    (hy : G.Adj b y) (hz : G.Adj b z)
-    (he : branchLabel hg b y = branchLabel hg b z) : y = z := by sorry
-theorem branchLabel_const (hg : G.IsAcyclic) {x y z : V}
-    (hx : x ≠ b) (hy : G.Adj x y) (hz : G.Adj x z) :
-    branchLabel hg b y = branchLabel hg b z := by sorry
+theorem branchLabel_inj (hg : G.IsAcyclic) {y z : V} (hy : G.Adj b y) (hz : G.Adj b z) (he : branchLabel hg b y = branchLabel hg b z) : y = z := by sorry
+theorem branchLabel_const (hg : G.IsAcyclic) {x y z : V} (hx : x ≠ b) (hy : G.Adj x y) (hz : G.Adj x z) : branchLabel hg b y = branchLabel hg b z := by sorry
 variable [Fintype V] {t : ℕ} {P : Finset V}
-theorem branch_solutions (hg : G.IsAcyclic) (ht : MinSize G t) (hb : b ∈ free G t) :
-    ∀ c : (G.deleteIncidenceSet b).ConnectedComponent, ∃ D : ↥(sols G t),
-      ∀ y, G.Adj b y → branchLabel hg b y = c → y ∉ D.val := by sorry
-theorem selected_image (hp : Pack G P) (hc : P.card = t)
-    (D : ↥(sols G t)) (f : V → V) (hf : ∀ x, f x ∈ D.val ∧ G.Adj x (f x)) :
-    P.image f = D.val := by sorry
+theorem branch_solutions (hg : G.IsAcyclic) (ht : MinSize G t) (hb : b ∈ free G t) : ∀ c : (G.deleteIncidenceSet b).ConnectedComponent, ∃ D : ↥(sols G t), ∀ y, G.Adj b y → branchLabel hg b y = c → y ∉ D.val := by sorry
+theorem selected_image (hp : Pack G P) (hc : P.card = t) (D : ↥(sols G t)) (f : V → V) (hf : ∀ x, f x ∈ D.val ∧ G.Adj x (f x)) : P.image f = D.val := by sorry
 theorem single_hole {V : Type} [Fintype V] {G : SimpleGraph V} {t : ℕ} {P : Finset V} {b : V} (hg : G.IsAcyclic) (ht : MinSize G t) (hp : Pack G P) (hc : P.card = t) (hb : b ∈ free G t) (hn : b ∉ P) : ∃ D : Finset V, D.card = t ∧ (∀ x, x ≠ b → ∃ y ∈ D, G.Adj x y) ∧ (∀ y ∈ D, ¬G.Adj b y) := by sorry
 end Forest
 end
@@ -244,9 +220,7 @@ def copies (G : SimpleGraph V) (J : SimpleGraph W) : SimpleGraph (V ⊕ W) where
     rintro (x | x) h
     · exact G.loopless.irrefl _ h
     · exact J.loopless.irrefl _ h⟩
-lemma lift_reach {H : SimpleGraph W} {f : V → W} {x : V} {y : W}
-    (step : ∀ u v, H.Adj (f u) v → ∃ w, v = f w ∧ G.Adj u w)
-    (hr : H.Reachable (f x) y) : ∃ z, y = f z ∧ G.Reachable x z := by sorry
+lemma lift_reach {H : SimpleGraph W} {f : V → W} {x : V} {y : W} (step : ∀ u v, H.Adj (f u) v → ∃ w, v = f w ∧ G.Adj u w) (hr : H.Reachable (f x) y) : ∃ z, y = f z ∧ G.Reachable x z := by sorry
 lemma copies_separate (G : SimpleGraph V) (J : SimpleGraph W) (a : V) (b : W) :
     ¬ (copies G J).Reachable (.inl a) (.inr b) := by sorry
 lemma copies_acyclic (hg : G.IsAcyclic) (hj : J.IsAcyclic) : (copies G J).IsAcyclic := by sorry
@@ -256,15 +230,11 @@ theorem joined_acyclic (hg : G.IsAcyclic) (hj : J.IsAcyclic) (a : V) (b : W) :
     (joined G J a b).IsAcyclic := by sorry
 lemma joined_connected (a : V) (b : W) (hg : G.Connected) (hj : J.Connected) :
     (joined G J a b).Connected := by sorry
-lemma joined_pack {P : Finset V} {Q : Finset W} (hp : Pack G P) (hq : Pack J Q)
-    (ha : a ∉ P) (hb : b ∉ Q) :
-    Pack (joined G J a b) (P.disjSum Q) := by sorry
+lemma joined_pack {P : Finset V} {Q : Finset W} (hp : Pack G P) (hq : Pack J Q) (ha : a ∉ P) (hb : b ∉ Q) : Pack (joined G J a b) (P.disjSum Q) := by sorry
 lemma packing_bound {P D : Finset V} (hp : Pack G P) (hd : Dom G D) :
     P.card ≤ D.card := by sorry
 variable [Fintype V] {t : ℕ}
-lemma joined_solutions (a b : V) {D E : Finset V}
-    (hD : D ∈ sols G t) (hE : E ∈ sols G t) :
-    D.disjSum E ∈ sols (joined G G a b) (2 * t) := by sorry
+lemma joined_solutions (a b : V) {D E : Finset V} (hD : D ∈ sols G t) (hE : E ∈ sols G t) : D.disjSum E ∈ sols (joined G G a b) (2 * t) := by sorry
 lemma joined_extra [Fintype W] {u : ℕ} {D : Finset V} {E : Finset W} (hD : D ∈ sols G t) (ha : a ∈ D) (ce : E.card = u) (he : ∀ x, x ≠ b → ∃ y ∈ E, J.Adj x y) : D.disjSum E ∈ sols (joined G J a b) (t + u) := by sorry
 lemma outside_solution {P : Finset V} (hc : P.card = t) (hm : 1 < (sols G t).card) :
     ∃ D ∈ sols G t, ∃ a ∈ D, a ∉ P := by sorry
@@ -290,16 +260,12 @@ def relaxed (G : SimpleGraph V) (t : ℕ) (b : V) : Finset (Finset V) :=
 theorem mem_relaxed {D : Finset V} :
     D ∈ relaxed G t b ↔ D.card = t ∧ ∀ x, x ≠ b → ∃ y ∈ D, G.Adj x y := by sorry
 lemma sols_subset_relaxed (G : SimpleGraph V) (t : ℕ) (b : V) : sols G t ⊆ relaxed G t b := by sorry
-lemma relaxed_strict (hh : ∃ D : Finset V, D.card = t ∧
-    (∀ x, x ≠ b → ∃ y ∈ D, G.Adj x y) ∧ (∀ y ∈ D, ¬ G.Adj b y)) :
-    (sols G t).card < (relaxed G t b).card := by sorry
+lemma relaxed_strict (hh : ∃ D : Finset V, D.card = t ∧ (∀ x, x ≠ b → ∃ y ∈ D, G.Adj x y) ∧ (∀ y ∈ D, ¬ G.Adj b y)) : (sols G t).card < (relaxed G t b).card := by sorry
 def rooted (G : SimpleGraph V) (t : ℕ) (a : V) :=
   (sols G t).filter fun D => a ∈ D
 lemma mem_rooted {D : Finset V} {a : V} :
     D ∈ rooted G t a ↔ D ∈ sols G t ∧ a ∈ D := by sorry
-lemma rooted_step {W : Type} [Fintype W] (H : SimpleGraph W) (u : ℕ) (a : W) :
-    (rooted H u a).card * (relaxed G t b).card ≤
-      (rooted (joined H G a b) (u + t) (.inl a)).card := by sorry
+lemma rooted_step {W : Type} [Fintype W] (H : SimpleGraph W) (u : ℕ) (a : W) : (rooted H u a).card * (relaxed G t b).card ≤ (rooted (joined H G a b) (u + t) (.inl a)).card := by sorry
 lemma rooted_fan (hg : G.IsAcyclic) (hp : Pack G P) (hc : P.card = t) (hn : b ∉ P) (hm : 1 < (sols G t).card) (k : ℕ) : ∃ (W : Type) (_ : Fintype W) (H : SimpleGraph W) (Q : Finset W) (a : W), H.IsAcyclic ∧ (G.Connected → H.Connected) ∧ Fintype.card W = (k+1) * Fintype.card V ∧ Pack H Q ∧ Q.card = (k+1)*t ∧ a ∉ Q ∧ (relaxed G t b).card ^ k ≤ (rooted H ((k+1)*t) a).card := by sorry
 theorem fan_witness (hg : G.IsAcyclic) (hp : Pack G P) (hc : P.card = t) (hn : b ∉ P) (hm : 1 < (sols G t).card) (k : ℕ) : ∃ (W : Type) (_ : Fintype W) (H : SimpleGraph W), H.IsAcyclic ∧ (G.Connected → H.Connected) ∧ Fintype.card W = (k+1) * Fintype.card V ∧ MinSize H ((k+1)*t) ∧ (relaxed G t b).card ^ k ≤ (sols H ((k+1)*t)).card := by sorry
 theorem fan (hg : G.IsAcyclic) (ht0 : 0 < t) (hp : Pack G P) (hc : P.card = t) (hn : b ∉ P) (hm : 1 < (sols G t).card) (k : ℕ) : ∃ m', (relaxed G t b).card ^ k ≤ m' ∧ HasStats ((k+1)*Fintype.card V) ((k+1)*t) m' := by sorry
@@ -314,12 +280,8 @@ open Finset
 open scoped Classical
 namespace Forest
 theorem log_ratio_bound : 2 * Real.log (4 / 3) ≤ Real.log (9 / 5) := by sorry
-theorem log_degree_step {u : ℝ} (hu : 3 ≤ u) :
-    4 * Real.log (u + 1) - 2 * Real.log (2 * (u + 1) - 1) ≤
-    4 * Real.log u - 2 * Real.log (2 * u - 1) + Real.log (9 / 5) := by sorry
-theorem log_degree_bound {d : ℕ} (hd : 0 < d) :
-    4 * Real.log d - 2 * Real.log (2 * (d : ℝ) - 1) ≤
-    ((d : ℝ) - 1) * Real.log (9 / 5) := by sorry
+theorem log_degree_step {u : ℝ} (hu : 3 ≤ u) : 4 * Real.log (u + 1) - 2 * Real.log (2 * (u + 1) - 1) ≤ 4 * Real.log u - 2 * Real.log (2 * u - 1) + Real.log (9 / 5) := by sorry
+theorem log_degree_bound {d : ℕ} (hd : 0 < d) : 4 * Real.log d - 2 * Real.log (2 * (d : ℝ) - 1) ≤ ((d : ℝ) - 1) * Real.log (9 / 5) := by sorry
 theorem sum_log_tangent {V : Type} {S : Finset V} {f : V → ℝ} {B : ℝ} (hb : 0 < B) (hf : ∀ x ∈ S, 0 < f x) : (∑ x ∈ S, Real.log (f x)) - S.card * Real.log B ≤ (∑ x ∈ S, f x) / B - S.card := by sorry
 theorem mean_bound_budget {V : Type} {A R : Finset V} {d : V → ℕ} {n t m b : ℕ} (ht : 0 < t) (htn : t ≤ n) (hd : ∀ x ∈ R, 0 < d x) (ha : A ⊆ R) (hsize : A.card + R.card ≤ t) (hbudget : ∑ x ∈ R \ A, (d x - 1) ≤ b) (hsum : (∑ x ∈ R, d x) + (t - R.card) ≤ n) (hm : Real.log m ≤ ∑ x ∈ R, Real.log (d x)) : (t : ℝ) * score n t m ≤ (b : ℝ) * (Real.log (9 / 5) / 4) := by sorry
 theorem mean_bound_strong {V : Type} {A R : Finset V} {d : V → ℕ} {n t m : ℕ} (ht : 0 < t) (htn : t ≤ n) (hd : ∀ x ∈ R, 0 < d x) (ha : A ⊆ R) (hsize : A.card + R.card ≤ t) (hbudget : ∑ x ∈ R \ A, (d x - 1) ≤ t - 2) (hsum : (∑ x ∈ R, d x) + (t - R.card) ≤ n) (hm : Real.log m ≤ ∑ x ∈ R, Real.log (d x)) : (t : ℝ) * score n t m ≤ ((t - 2 : ℕ) : ℝ) * (Real.log (9 / 5) / 4) := by sorry
@@ -357,9 +319,7 @@ theorem nonattainment (hs : HasStats n t m) : score n t m < L := by sorry
 theorem normalized_supremum : IsLUB (Real.exp '' values) (Real.exp L) := by sorry
 theorem normalized_nonattainment (hs : HasStats n t m) :
     Real.exp (score n t m) < Real.exp L := by sorry
-theorem repeated_bound {r : ℕ} (ht : 0 < t) (hr : 0 < r)
-    (h : ∀ k : ℕ, ∃ j, r ^ k ≤ j ∧ HasStats ((k+1)*n) ((k+1)*t) j) :
-    score n t r ≤ L := by sorry
+theorem repeated_bound {r : ℕ} (ht : 0 < t) (hr : 0 < r) (h : ∀ k : ℕ, ∃ j, r ^ k ≤ j ∧ HasStats ((k+1)*n) ((k+1)*t) j) : score n t r ≤ L := by sorry
 theorem gain {P : Finset V} {b : V} (hg : G.IsAcyclic) (ht0 : 0 < t) (ht : MinSize G t) (hp : Pack G P) (hc : P.card = t) (hn : b ∉ P) (hb : b ∈ free G t) (hm : 1 < (sols G t).card) : score (Fintype.card V) t (sols G t).card < score (Fintype.card V) t (relaxed G t b).card ∧ score (Fintype.card V) t (relaxed G t b).card ≤ L := by sorry
 end Forest
 end
@@ -392,15 +352,9 @@ lemma out_lift : Sum.inr () ∉ liftF D := by sorry
 lemma drop_lift : dropF (liftF D) = D := by sorry
 omit [Fintype V] in
 lemma size_lift : (liftF D).card = D.card := by sorry
-lemma leaf_dom {E : Finset (V ⊕ Unit)} :
-    Dom (leaf G v) E ↔ v ∈ dropF E ∧
-      ∀ x, (∃ y ∈ dropF E, G.Adj x y) ∨ (x = v ∧ Sum.inr () ∈ E) := by sorry
-theorem force (hg : G.IsAcyclic) (ht : 0 < t)
-    (h : Family F (fun D => v ∈ D ∧ Dom G D) t) :
-    ∃ m, HasStats (Fintype.card V + 1) t m ∧ F.card ≤ m := by sorry
-theorem waive (hg : G.IsAcyclic)
-    (h : Family F (fun D => v ∈ D ∧ ∀ x, x ≠ v → ∃ y ∈ D, G.Adj x y) t) :
-    ∃ m, HasStats (Fintype.card V + 2) (t+1) m ∧ F.card ≤ m := by sorry
+lemma leaf_dom {E : Finset (V ⊕ Unit)} : Dom (leaf G v) E ↔ v ∈ dropF E ∧ ∀ x, (∃ y ∈ dropF E, G.Adj x y) ∨ (x = v ∧ Sum.inr () ∈ E) := by sorry
+theorem force (hg : G.IsAcyclic) (ht : 0 < t) (h : Family F (fun D => v ∈ D ∧ Dom G D) t) : ∃ m, HasStats (Fintype.card V + 1) t m ∧ F.card ≤ m := by sorry
+theorem waive (hg : G.IsAcyclic) (h : Family F (fun D => v ∈ D ∧ ∀ x, x ≠ v → ∃ y ∈ D, G.Adj x y) t) : ∃ m, HasStats (Fintype.card V + 2) (t+1) m ∧ F.card ≤ m := by sorry
 end Sep
 end Forest
 end
@@ -418,13 +372,9 @@ def Closed (G : SimpleGraph V) (v : V) (A : Finset V) :=
   ∀ ⦃x y⦄, x ∈ A → y ∉ A → G.Adj x y → x = v ∨ y = v
 lemma flip (h : Closed G v A) : Closed G v Aᶜ := by sorry
 omit [Fintype V] in
-lemma twig (hg : G.IsAcyclic) (h : Closed G v A) (hv : v ∉ A)
-    (hne : A.Nonempty) :
-    ∃ B ⊆ A, B.Nonempty ∧ Closed G v (A \ B) ∧ ∃ w ∈ B, Closed G w B := by sorry
+lemma twig (hg : G.IsAcyclic) (h : Closed G v A) (hv : v ∉ A) (hne : A.Nonempty) : ∃ B ⊆ A, B.Nonempty ∧ Closed G v (A \ B) ∧ ∃ w ∈ B, Closed G w B := by sorry
 lemma cut_sum (P A : Finset V) : (P ∩ A).card + (P ∩ Aᶜ).card = P.card := by sorry
-theorem balanced (hg : G.IsAcyclic) (P : Finset V) (r : ℕ) (hr : 0 < r)
-    (hsize : 3*r ≤ P.card) :
-    ∃ (v : V) (A : Finset V), Closed G v A ∧ r ≤ (P ∩ A).card ∧ r ≤ (P ∩ Aᶜ).card := by sorry
+theorem balanced (hg : G.IsAcyclic) (P : Finset V) (r : ℕ) (hr : 0 < r) (hsize : 3*r ≤ P.card) : ∃ (v : V) (A : Finset V), Closed G v A ∧ r ≤ (P ∩ A).card ∧ r ≤ (P ∩ Aᶜ).card := by sorry
 end Sep
 end Forest
 end
@@ -443,25 +393,17 @@ def Side (G : SimpleGraph V) (v : V) (S : Finset V) (f d : Prop) (A : Finset V) 
   A ⊆ S ∧ (f → v ∈ A) ∧ ∀ x ∈ S, x ≠ v ∨ d → ∃ y ∈ A, G.Adj x y
 def liftSet (S : Finset V) (A : Finset ↥S) := A.map (Function.Embedding.subtype _)
 omit [Fintype V] in
-lemma restrict_family (h : Family F (Side G v S f d) t) :
-    ∃ H : Finset (Finset ↥S), F.card = H.card ∧
-      Family H (fun A => Side G v S f d (liftSet S A)) t := by sorry
+lemma restrict_family (h : Family F (Side G v S f d) t) : ∃ H : Finset (Finset ↥S), F.card = H.card ∧ Family H (fun A => Side G v S f d (liftSet S A)) t := by sorry
 omit [Fintype V] in
 lemma side_iff (A : Finset ↥S) : Side G v S f d (liftSet S A) ↔ (f → ∃ hv : v ∈ S, (⟨v,hv⟩ : ↥S) ∈ A) ∧ ∀ x : ↥S, x.val ≠ v ∨ d → ∃ y ∈ A, (G.induce (S : Set V)).Adj x y := by sorry
 lemma congr_family {U : Type} {H : Finset (Finset U)} {R R' : Finset U → Prop}
     (h : Family H R t) (he : ∀ A, R A ↔ R' A) : Family H R' t := by sorry
 omit [Fintype V] in
-theorem plain_side (hg : G.IsAcyclic) (ht : 0 < t) (hd : v ∈ S → d)
-    (h : Family F (Side G v S False d) t) :
-    ∃ m, HasStats S.card t m ∧ F.card ≤ m := by sorry
+theorem plain_side (hg : G.IsAcyclic) (ht : 0 < t) (hd : v ∈ S → d) (h : Family F (Side G v S False d) t) : ∃ m, HasStats S.card t m ∧ F.card ≤ m := by sorry
 omit [Fintype V] in
-theorem pinned_side (hg : G.IsAcyclic) (ht : 0 < t) (hv : v ∈ S)
-    (h : Family F (Side G v S True True) t) :
-    ∃ m, HasStats (S.card+1) t m ∧ F.card ≤ m := by sorry
+theorem pinned_side (hg : G.IsAcyclic) (ht : 0 < t) (hv : v ∈ S) (h : Family F (Side G v S True True) t) : ∃ m, HasStats (S.card+1) t m ∧ F.card ≤ m := by sorry
 omit [Fintype V] in
-theorem supplied_side (hg : G.IsAcyclic) (hv : v ∈ S)
-    (h : Family F (Side G v S True False) t) :
-    ∃ m, HasStats (S.card+2) (t+1) m ∧ F.card ≤ m := by sorry
+theorem supplied_side (hg : G.IsAcyclic) (hv : v ∈ S) (h : Family F (Side G v S True False) t) : ∃ m, HasStats (S.card+2) (t+1) m ∧ F.card ≤ m := by sorry
 omit [Fintype V] in
 lemma weight {A : Finset V} (hp : Pack G P) (h : Side G v S f d A) :
     ((P ∩ S).erase v).card ≤ A.card := by sorry
@@ -484,9 +426,7 @@ lemma halve {U : Type} (E : Finset U) (p : U → Prop) :
     ∃ H ⊆ E, E.card ≤ 2*H.card ∧ ((∀ x ∈ H, p x) ∨ ∀ x ∈ H, ¬p x) := by sorry
 def supplies (G : SimpleGraph V) (v : V) (S D : Finset V) := ∃ y ∈ D ∩ S, G.Adj v y
 lemma orient (hg : G.IsAcyclic) (t : ℕ) (h : 3*(k+1) ≤ P.card) : ∃ v S F, v ∈ S ∧ Closed G v S ∧ k ≤ ((P ∩ S).erase v).card ∧ k ≤ ((P ∩ Sᶜ).erase v).card ∧ (sols G t).card ≤ 2*F.card ∧ F ⊆ sols G t ∧ ∀ D ∈ F, supplies G v S D := by sorry
-theorem divide {n m : ℕ} (hs : HasStats n t m) (hk : 0 < k) (hl : 3*(k+1) ≤ t) :
-    ∃ n₁ n₂ i j a b, HasStats n₁ i a ∧ HasStats n₂ j b ∧ k ≤ i ∧ k ≤ j ∧
-      ((n₁+n₂ = n ∧ i+j = t) ∨ (n₁+n₂ = n+4 ∧ i+j = t+2)) ∧ m ≤ 4*(a*b) := by sorry
+theorem divide {n m : ℕ} (hs : HasStats n t m) (hk : 0 < k) (hl : 3*(k+1) ≤ t) : ∃ n₁ n₂ i j a b, HasStats n₁ i a ∧ HasStats n₂ j b ∧ k ≤ i ∧ k ≤ j ∧ ((n₁+n₂ = n ∧ i+j = t) ∨ (n₁+n₂ = n+4 ∧ i+j = t+2)) ∧ m ≤ 4*(a*b) := by sorry
 end Sep
 end Forest
 end
@@ -516,9 +456,7 @@ open Finset Real
 open scoped Classical
 namespace Forest
 variable {n t m : ℕ}
-theorem density (hs : HasStats n t m) :
-    score n t m ≤ 1 / Real.sqrt ((2 * (n:ℝ) - t) / t) ∧
-    (0 < score n t m → (2 * (n:ℝ) - t) / t < 4 * (t:ℝ)^2) := by sorry
+theorem density (hs : HasStats n t m) : score n t m ≤ 1 / Real.sqrt ((2 * (n:ℝ) - t) / t) ∧ (0 < score n t m → (2 * (n:ℝ) - t) / t < 4 * (t:ℝ)^2) := by sorry
 theorem finite_bounds {K : ℕ} (hs : HasStats n t m) (ht : t ≤ K) (h : 0 < score n t m) :
     n ≤ (4*K^2+1)*K ∧ m ≤ 2^n := by sorry
 theorem escape (K : ℕ) : ∃ c : ℝ, c < L ∧
@@ -538,9 +476,7 @@ theorem compact (hs : HasStats n t m) (h : 1/54 ≤ score n t m) :
     (2 * (n:ℝ) - t) / t ≤ 2916 ∧ n ≤ 1500*t := by sorry
 lemma cost (hl : 1 ≤ r) (hu : r ≤ 2916) (hz : z ≤ Real.log (9/5)/4) :
     Real.log 4 + 2*z + Real.log r - 1 + 3/r ≤ 10 := by sorry
-lemma tangent (hs : HasStats n t m) (hr : 0 < r) (z : ℝ) :
-    Real.log m ≤ t * (score n t m - z) + (z + Real.log r / 2) * t +
-      ((2 * (n:ℝ) - t) / r - t) / 2 := by sorry
+lemma tangent (hs : HasStats n t m) (hr : 0 < r) (z : ℝ) : Real.log m ≤ t * (score n t m - z) + (z + Real.log r / 2) * t + ((2 * (n:ℝ) - t) / r - t) / 2 := by sorry
 theorem cut_loss (hs : HasStats n t m) (ha : HasStats u i a) (hb : HasStats w j b) (h : 1/54 ≤ score n t m) (hz : z ≤ Real.log (9/5)/4) (he : (u+w = n ∧ i+j = t) ∨ (u+w = n+4 ∧ i+j = t+2)) (hm : m ≤ 4*(a*b)) : t * (score n t m - z) ≤ i * (score u i a - z) + j * (score w j b - z) + 10 := by sorry
 end Sep
 end Forest
@@ -575,15 +511,11 @@ lemma cut_dom {D : Finset V} (hd : Dom G D)
 lemma split_min (ht : MinSize G t) (cl : ∀ x y, G.Adj x y → (x ∈ S ↔ y ∈ S)) :
     ∃ i j, i + j = t ∧ MinSize (G.induce S) i ∧ MinSize (G.induce Sᶜ) j := by sorry
 variable [Fintype V]
-theorem count_product {i j : ℕ} (cl : ∀ x y, G.Adj x y → (x ∈ S ↔ y ∈ S))
-    (hi : MinSize (G.induce S) i) (hj : MinSize (G.induce Sᶜ) j) :
-    (sols G (i+j)).card = (sols (G.induce S) i).card * (sols (G.induce Sᶜ) j).card := by sorry
+theorem count_product {i j : ℕ} (cl : ∀ x y, G.Adj x y → (x ∈ S ↔ y ∈ S)) (hi : MinSize (G.induce S) i) (hj : MinSize (G.induce Sᶜ) j) : (sols G (i+j)).card = (sols (G.induce S) i).card * (sols (G.induce Sᶜ) j).card := by sorry
 lemma positive_size {V : Type} {G : SimpleGraph V} {i : ℕ} (hi : MinSize G i)
     (x : V) : 0 < i := by sorry
 lemma reduce_size (hg : G.IsAcyclic) (ht : MinSize G t) (ht0 : 0 < t) (hd : ¬ G.Connected) : ∃ n₁ n₂ i j a b, HasStats n₁ i a ∧ HasStats n₂ j b ∧ n₁ + n₂ = Fintype.card V ∧ i + j = t ∧ a*b = (sols G t).card := by sorry
-lemma tangent {n i a : ℕ} {z r : ℝ} (hi : 0 < i) (hn : i ≤ n) (hr : 0 < r)
-    (hs : score n i a < z) :
-    Real.log a < (z + Real.log r / 2) * i + ((2 * (n : ℝ) - i) / r - i) / 2 := by sorry
+lemma tangent {n i a : ℕ} {z r : ℝ} (hi : 0 < i) (hn : i ≤ n) (hr : 0 < r) (hs : score n i a < z) : Real.log a < (z + Real.log r / 2) * i + ((2 * (n : ℝ) - i) / r - i) / 2 := by sorry
 theorem score_product {n₁ n₂ i j a b : ℕ} (h₁ : HasStats n₁ i a) (h₂ : HasStats n₂ j b) :
     score (n₁+n₂) (i+j) (a*b) ≤ max (score n₁ i a) (score n₂ j b) := by sorry
 end Split
@@ -660,9 +592,7 @@ theorem seed (h : Real.log ((101987:ℝ)/100000) < score 13 8 30) :
     ∃ m, HasStats 13013 8008 m ∧ 1/54 ≤ score 13013 8008 m := by sorry
 theorem best {N : ℕ} (hN : 13013 ≤ N) (h : Real.log ((101987:ℝ)/100000) < score 13 8 30) : ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (u : ℕ), G.IsTree ∧ Fintype.card V ≤ N ∧ 0 < u ∧ MinSize G u ∧ 1/54 ≤ score (Fintype.card V) u (sols G u).card ∧ ∀ n t m, HasStats n t m → n ≤ N → score n t m ≤ score (Fintype.card V) u (sols G u).card := by sorry
 theorem budget {k : ℕ} {z : ℝ} (hk : 0 < k) (hl : 1/54 ≤ z) (hz : z ≤ Real.log (9/5)/4) (hsmall : ∀ n t m, HasStats n t m → n ≤ 1500*(3*k+8) → score n t m ≤ z) {n t m} (hs : HasStats n t m) (ht : k+2 ≤ t) : (k:ℝ) * (t * (score n t m - z)) ≤ 10 * ((t:ℝ) - 2 - k) := by sorry
-theorem finite_upper {k : ℕ} {z : ℝ} (hk : 0 < k) (hl : 1/54 ≤ z) (hz : z ≤ Real.log (9/5)/4)
-    (hsmall : ∀ n t m, HasStats n t m → n ≤ 1500*(3*k+8) → score n t m ≤ z) :
-    L ≤ z + 10/k := by sorry
+theorem finite_upper {k : ℕ} {z : ℝ} (hk : 0 < k) (hl : 1/54 ≤ z) (hz : z ≤ Real.log (9/5)/4) (hsmall : ∀ n t m, HasStats n t m → n ≤ 1500*(3*k+8) → score n t m ≤ z) : L ≤ z + 10/k := by sorry
 end Sep
 end Forest
 end
@@ -675,17 +605,10 @@ open Real
 open scoped Classical
 namespace Forest
 variable {n t m : ℕ}
-theorem normalize (ht : 0 < t) (hn : t ≤ n) (hm : 0 < m) :
-    Real.exp (score n t m) =
-      (m : ℝ) ^ (1 / (t:ℝ)) / Real.sqrt ((2 * (n:ℝ) - t) / t) := by sorry
+theorem normalize (ht : 0 < t) (hn : t ≤ n) (hm : 0 < m) : Real.exp (score n t m) = (m : ℝ) ^ (1 / (t:ℝ)) / Real.sqrt ((2 * (n:ℝ) - t) / t) := by sorry
 theorem lower : Real.log ((101987:ℝ)/100000) < score 13 8 30 ∧ score 13 8 30 ≤ L := by sorry
-theorem endpoints :
-    (101987:ℝ) / 100000 < 30 ^ ((1:ℝ) / 8) * 2 / 3 ∧
-    30 ^ ((1:ℝ) / 8) * 2 / 3 ≤ Real.exp L ∧ Real.exp L ≤ (9 / 5 : ℝ) ^ ((1:ℝ) / 4) := by sorry
-theorem relaxed_bound {V : Type} [Fintype V] {G : SimpleGraph V} {P : Finset V} {b : V}
-    (hg : G.IsAcyclic) (ht0 : 0 < t) (hp : Pack G P) (hc : P.card = t)
-    (hn : b ∉ P) (hm : 1 < (sols G t).card) :
-    score (Fintype.card V) t (relaxed G t b).card ≤ L := by sorry
+theorem endpoints : (101987:ℝ) / 100000 < 30 ^ ((1:ℝ) / 8) * 2 / 3 ∧ 30 ^ ((1:ℝ) / 8) * 2 / 3 ≤ Real.exp L ∧ Real.exp L ≤ (9 / 5 : ℝ) ^ ((1:ℝ) / 4) := by sorry
+theorem relaxed_bound {V : Type} [Fintype V] {G : SimpleGraph V} {P : Finset V} {b : V} (hg : G.IsAcyclic) (ht0 : 0 < t) (hp : Pack G P) (hc : P.card = t) (hn : b ∉ P) (hm : 1 < (sols G t).card) : score (Fintype.card V) t (relaxed G t b).card ≤ L := by sorry
 def relaxedValues : Set ℝ := {z |
     ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (P : Finset V) (b : V) (t : ℕ),
     G.IsAcyclic ∧ 0 < t ∧ MinSize G t ∧ Pack G P ∧ P.card = t ∧ b ∉ P ∧
@@ -695,14 +618,7 @@ theorem improves_to_relaxed (hs : HasStats n t m) (hz : 0 < score n t m) :
 theorem relaxed_lub : IsLUB relaxedValues L := by sorry
 theorem order_ratio (hs : HasStats n t m) {c : ℝ} (hc : 0 < c) (h : c ≤ score n t m) :
     ((2 * (n:ℝ) - t) / t) ≤ 1 / c^2 := by sorry
-theorem single_edge {V : Type} [Fintype V] {G : SimpleGraph V}
-    (hg : G.IsAcyclic) (ht : MinSize G t) (ht0 : 0 < t)
-    (hs : 0 < score (Fintype.card V) t (sols G t).card) :
-    ∃ a b : V, ∃ H : SimpleGraph (V ⊕ V), H = Glue.joined G G a b ∧
-      H.IsAcyclic ∧ (G.Connected → H.Connected) ∧ MinSize H (2*t) ∧
-      (sols G t).card ^ 2 < (sols H (2*t)).card ∧
-      score (Fintype.card V) t (sols G t).card <
-        score (Fintype.card (V ⊕ V)) (2*t) (sols H (2*t)).card := by sorry
+theorem single_edge {V : Type} [Fintype V] {G : SimpleGraph V} (hg : G.IsAcyclic) (ht : MinSize G t) (ht0 : 0 < t) (hs : 0 < score (Fintype.card V) t (sols G t).card) : ∃ a b : V, ∃ H : SimpleGraph (V ⊕ V), H = Glue.joined G G a b ∧ H.IsAcyclic ∧ (G.Connected → H.Connected) ∧ MinSize H (2*t) ∧ (sols G t).card ^ 2 < (sols H (2*t)).card ∧ score (Fintype.card V) t (sols G t).card < score (Fintype.card (V ⊕ V)) (2*t) (sols H (2*t)).card := by sorry
 theorem log_gap {V : Type} [Fintype V] {G : SimpleGraph V} {P : Finset V}
     (hg : G.IsAcyclic) (ht : MinSize G t) (ht0 : 0 < t)
     (hp : Pack G P) (hc : P.card = t) (hm : (sols G t).card = m)
@@ -712,22 +628,260 @@ theorem log_gap {V : Type} [Fintype V] {G : SimpleGraph V} {P : Finset V}
              Real.log (1 + 1 / (m:ℝ)) / t ≤ Real.log (R / m) / t ∧
              0 < Real.log (1 + 1 / (m:ℝ)) / t := by sorry
 open Filter Topology
-theorem near_extremizers (N T M : ℕ → ℕ) (h : ∀ i, HasStats (N i) (T i) (M i))
-    (hs : Tendsto (fun i => Real.exp (score (N i) (T i) (M i))) atTop (𝓝 (Real.exp L))) :
-    Tendsto T atTop atTop ∧ ∃ C : ℝ, ∀ i, (N i : ℝ) / T i ≤ C := by sorry
+theorem near_extremizers (N T M : ℕ → ℕ) (h : ∀ i, HasStats (N i) (T i) (M i)) (hs : Tendsto (fun i => Real.exp (score (N i) (T i) (M i))) atTop (𝓝 (Real.exp L))) : Tendsto T atTop atTop ∧ ∃ C : ℝ, ∀ i, (N i : ℝ) / T i ≤ C := by sorry
 theorem HasStats.two_le (hs : HasStats n t m) : 2 ≤ t := by sorry
 theorem normalized_upper (hs : HasStats n t m) :
     (Real.exp (score n t m))^t ≤ (9/5:ℝ) ^ (((t:ℝ)-2)/4) := by sorry
 theorem normalized_relaxed_supremum :
     IsLUB (Real.exp '' relaxedValues) (Real.exp L) := by sorry
-theorem finite_window {k : ℕ} (hk : 0 < k) :
-    ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (u : ℕ),
-      G.IsTree ∧ Fintype.card V ≤ 1500*(3*k+8) ∧ 0 < u ∧ MinSize G u ∧
-      ∀ R : ℝ, R = score (Fintype.card V) u (sols G u).card →
-      (∀ n t m, HasStats n t m → n ≤ 1500*(3*k+8) → score n t m ≤ R) ∧
-      0 < Real.log (1 + 1 / ((sols G u).card:ℝ)) / u ∧
-      Real.log (1 + 1 / ((sols G u).card:ℝ)) / u ≤ L - R ∧ L - R ≤ 10/k := by sorry
+theorem finite_window {k : ℕ} (hk : 0 < k) : ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (u : ℕ), G.IsTree ∧ Fintype.card V ≤ 1500*(3*k+8) ∧ 0 < u ∧ MinSize G u ∧ ∀ R : ℝ, R = score (Fintype.card V) u (sols G u).card → (∀ n t m, HasStats n t m → n ≤ 1500*(3*k+8) → score n t m ≤ R) ∧ 0 < Real.log (1 + 1 / ((sols G u).card:ℝ)) / u ∧ Real.log (1 + 1 / ((sols G u).card:ℝ)) / u ≤ L - R ∧ L - R ≤ 10/k := by sorry
 end Forest
+end
+end
+
+-- Sharp.Defs
+section
+noncomputable section
+open Finset
+open scoped Classical
+namespace Forest.Sharp
+variable {V : Type} [Fintype V]
+def misses (G : SimpleGraph V) (t : ℕ) (y : V) : ℕ :=
+  ((sols G t).filter fun D => y ∉ D).card
+def popular (G : SimpleGraph V) (t : ℕ) (K : ℝ) : Finset V :=
+  univ.filter fun y => K^2 * (misses G t y : ℝ) < (sols G t).card
+def uncovered (G : SimpleGraph V) (P C : Finset V) : Finset V :=
+  P.filter fun x => ∀ y ∈ C, ¬ G.Adj x y
+end Forest.Sharp
+end
+end
+
+-- Sharp.Weight
+section
+noncomputable section
+open Finset
+open scoped Classical
+namespace Forest.Sharp
+variable {V : Type} [Fintype V] {G : SimpleGraph V} {t : ℕ} {P : Finset V} {K : ℝ}
+theorem choices (ht : MinSize G t) (hp : Pack G P) (hc : P.card = t) : ∃ f : Finset V → V → V, (∀ D x, G.Adj x (f D x)) ∧ (∀ D ∈ sols G t, P.image (f D) = D) ∧ (∀ D ∈ sols G t, ∀ x ∈ P, ∀ y ∈ D, G.Adj x y → f D x = y) := by sorry
+theorem together (hk : 2 ≤ K) {y z : V} (hy : y ∈ popular G t K)
+    (hz : z ∈ popular G t K) : ∃ D ∈ sols G t, y ∈ D ∧ z ∈ D := by sorry
+theorem popular_card (ht : MinSize G t) (hp : Pack G P) (hc : P.card = t) (hk : 2 ≤ K) :
+    (popular G t K).card + (uncovered G P (popular G t K)).card ≤ t := by sorry
+theorem log_count {I A : Type} [Fintype I] {J : I → Type} [∀ i, Fintype (J i)] {S : Finset A} (hn : 0 < S.card) (f : A → ∀ i, J i) (hi : Set.InjOn f ↑S) (w : ∀ i, J i → ℝ) (hw : ∀ i y, 0 < w i y) : S.card * Real.log S.card ≤ ∑ i, ((S.card:ℝ) * Real.log (∑ y, w i y) - ∑ D ∈ S, Real.log (w i (f D i))) := by sorry
+theorem favourite {A B : Type} [Fintype B] [DecidableEq B] {S : Finset A} {f : A → B} (hk : 2 ≤ K) (b : B) (hm : K^2 * (((S.filter fun D => f D ≠ b).card):ℝ) ≤ S.card) : ∃ w : B → ℝ, (∀ y, 0 < w y) ∧ S.card * Real.log (∑ y, w y) - (∑ D ∈ S, Real.log (w (f D))) ≤ S.card * ((Fintype.card B : ℝ)/K + 1/K) := by sorry
+theorem weighted (ht : MinSize G t) (hp : Pack G P) (hc : P.card = t) (hk : 2 ≤ K) : Real.log ((sols G t).card : ℝ) ≤ (∑ x ∈ uncovered G P (popular G t K), Real.log ((block G x).card : ℝ)) + (Fintype.card V : ℝ)/K + (t : ℝ)/K := by sorry
+end Forest.Sharp
+end
+end
+
+-- Sharp.Branch
+section
+noncomputable section
+open Finset SimpleGraph
+open scoped Classical
+namespace Forest.Sharp
+variable {V : Type} {G : SimpleGraph V} {b : V}
+theorem branch_injective (hg : G.IsAcyclic) {y z : V} (hy : G.Adj b y) (hz : G.Adj b z) (he : (G.deleteIncidenceSet b).connectedComponentMk y = (G.deleteIncidenceSet b).connectedComponentMk z) : y = z := by sorry
+def branchLabel (hg : G.IsAcyclic) (b y : V) :
+    (G.deleteIncidenceSet b).ConnectedComponent :=
+  (G.deleteIncidenceSet b).connectedComponentMk
+    (if hg.coloringTwo y = hg.coloringTwo b then b else y)
+theorem branchLabel_inj (hg : G.IsAcyclic) {y z : V} (hy : G.Adj b y) (hz : G.Adj b z) (he : branchLabel hg b y = branchLabel hg b z) : y = z := by sorry
+theorem branchLabel_const (hg : G.IsAcyclic) {x y z : V} (hx : x ≠ b) (hy : G.Adj x y) (hz : G.Adj x z) : branchLabel hg b y = branchLabel hg b z := by sorry
+def mix (p : V → Prop) (D E : Finset V) : Finset V :=
+  E.filter p ∪ D.filter fun z => ¬ p z
+lemma mem_mix {p : V → Prop} {D E : Finset V} {z : V} :
+    z ∈ mix p D E ↔ (z ∈ E ∧ p z) ∨ (z ∈ D ∧ ¬ p z) := by sorry
+lemma mix_mix (p : V → Prop) (D E : Finset V) :
+    mix p (mix p D E) (mix p E D) = D := by sorry
+lemma mix_card (p : V → Prop) (D E : Finset V) :
+    (mix p D E).card = (E.filter p).card + (D.filter fun z => ¬ p z).card := by sorry
+variable [Fintype V] {t : ℕ} {P : Finset V} {K : ℝ}
+lemma mix_lower {p : V → Prop} (hcst : ∀ x, x ≠ b → ∀ y z, G.Adj x y → G.Adj x z → (p y ↔ p z)) (hp : Pack G P) (hc : P.card = t) (hn : b ∉ P) {D E : Finset V} (hd : D ∈ relaxed G t b) (he : E ∈ relaxed G t b) : t ≤ (mix p D E).card ∧ ∀ x, x ≠ b → ∃ y ∈ mix p D E, G.Adj x y := by sorry
+lemma mix_valid {p : V → Prop} (hcst : ∀ x, x ≠ b → ∀ y z, G.Adj x y → G.Adj x z → (p y ↔ p z)) (hp : Pack G P) (hc : P.card = t) (hn : b ∉ P) {D E : Finset V} (hd : D ∈ relaxed G t b) (he : E ∈ relaxed G t b) : mix p D E ∈ relaxed G t b := by sorry
+def avoid (G : SimpleGraph V) (t : ℕ) (b : V) (S : Finset V) :=
+  (relaxed G t b).filter fun D => ∀ z ∈ S, z ∉ D
+lemma exchange (hg : G.IsAcyclic) (hp : Pack G P) (hc : P.card = t) (hn : b ∉ P) {S : Finset V} (hs : S ⊆ block G b) {y : V} (hy : G.Adj b y) (hys : y ∉ S) : (avoid G t b S).card * misses G t y ≤ (avoid G t b (insert y S)).card * (sols G t).card := by sorry
+lemma avoid_bound (hg : G.IsAcyclic) (ht : MinSize G t) (hp : Pack G P) (hc : P.card = t) (hn : b ∉ P) (hk : 2 ≤ K) (hu : ∀ y ∈ popular G t K, ¬ G.Adj b y) (S : Finset V) (hs : S ⊆ block G b) : (1 / K^2) ^ S.card * ((relaxed G t b).card : ℝ) ≤ ((avoid G t b S).card : ℝ) := by sorry
+lemma omission_fraction (hg : G.IsAcyclic) (ht : MinSize G t) (hp : Pack G P) (hc : P.card = t) (hn : b ∉ P) (hk : 2 ≤ K) (hu : ∀ y ∈ popular G t K, ¬ G.Adj b y) : ((sols G t).card : ℝ) + (1 / K^2) ^ (block G b).card * ((relaxed G t b).card : ℝ) ≤ ((relaxed G t b).card : ℝ) := by sorry
+theorem fraction (hg : G.IsAcyclic) (ht : MinSize G t) (hp : Pack G P) (hc : P.card = t) (hn : b ∉ P) (hk : 2 ≤ K) (hu : ∀ y ∈ popular G t K, ¬ G.Adj b y) : (1 / (K^2)) ^ (block G b).card ≤ Real.log ((relaxed G t b).card : ℝ) - Real.log ((sols G t).card : ℝ) := by sorry
+end Forest.Sharp
+end
+end
+
+-- Sharp.Surplus
+section
+noncomputable section
+open Finset
+open scoped Classical
+namespace Forest.Sharp
+variable {V : Type} [Fintype V] {G : SimpleGraph V} {P C : Finset V} {t : ℕ}
+omit [Fintype V] in
+theorem adj_sum_swap (G : SimpleGraph V) (H Z : Finset V) :
+    (∑ z ∈ Z, (H.filter (G.Adj z)).card) = ∑ y ∈ H, (Z.filter (G.Adj y)).card := by sorry
+omit [Fintype V] in
+theorem choose_neighbours {A B : Finset V} (hp : Pack G P) (ha : A ⊆ P)
+    (h : ∀ x ∈ A, ∃ y ∈ B, G.Adj x y) : A.card ≤ B.card := by sorry
+theorem compare_outer_sets (hg : G.IsAcyclic) (W H Z : Finset V) (dwh : Disjoint W H) (dwz : Disjoint W Z) (dhz : Disjoint H Z) (hw : ∀ x ∈ W, ∃ a ∈ W ∪ H, ∃ b ∈ W ∪ H, G.Adj x a ∧ G.Adj x b ∧ a ≠ b) (hh : ∀ y ∈ H, (∃ x ∈ W, G.Adj y x) ∧ ∃ z ∈ Z, G.Adj y z) (hz : ∀ z ∈ Z, ∃ q ∈ Z, G.Adj z q) (hwne : W.Nonempty) : H.card < Z.card := by sorry
+theorem inside_bound (hg : G.IsAcyclic) (ht : MinSize G t) (hp : Pack G P) (hc : core G t ⊆ C) (hfp : uncovered G univ C ⊆ P) : (uncovered G univ C).card ≤ C.card := by sorry
+theorem exception_count (hg : G.IsAcyclic) (ht : MinSize G t) (hp : Pack G P) (hc : core G t ⊆ C) : (uncovered G P C).card ≤ C.card + 2 * (uncovered G univ C \ P).card := by sorry
+theorem small_exception {D : ℕ} (hg : G.IsAcyclic) (ht : MinSize G t) (hp : Pack G P) (hc : core G t ⊆ C) (hd : 4 * Fintype.card V + D*C.card < D*(uncovered G P C).card) : ∃ b : V, b ∉ P ∧ (block G b).card ≤ D ∧ ∀ y ∈ C, ¬ G.Adj b y := by sorry
+end Forest.Sharp
+end
+end
+
+-- Sharp.Threshold
+section
+noncomputable section
+open Finset Real
+open scoped Classical
+namespace Forest.Sharp
+theorem tangent_surplus {V : Type} {R : Finset V} {d : V → ℕ} {n t : ℕ} {B : ℝ} (ht : 0 < t) (htn : t ≤ n) (hb : B = (2*(n:ℝ)-t)/t) (hu : B ≤ 2916) (hd : ∀ x ∈ R, 0 < d x) (hbudget : (∑ x ∈ R, d x) + t ≤ n + R.card) (hr : 500 * (2*R.card) ≤ 501 * t) : (∑ x ∈ R, Real.log (d x)) ≤ t * Real.log B / 2 + 12*(t:ℝ)/1000 := by sorry
+theorem many_uncovered {V : Type} [Fintype V] {G : SimpleGraph V} {P R : Finset V} {t m : ℕ} (ht : MinSize G t) (hp : Pack G P) (hc : P.card = t) (hr : R ⊆ P) (hs : HasStats (Fintype.card V) t m) (h : 1/54 ≤ score (Fintype.card V) t m) (hw : Real.log (m:ℝ) ≤ (∑ x ∈ R, Real.log ((block G x).card : ℝ)) + (Fintype.card V:ℝ)/1000000 + (t:ℝ)/1000000) : 501 * t < 500 * (2 * R.card) := by sorry
+end Forest.Sharp
+end
+end
+
+-- Sharp
+section
+noncomputable section
+open Finset Real
+open scoped Classical
+namespace Forest.Sharp
+def saving (d : ℕ) : ℝ := (1 / (1000000:ℝ)^2) ^ (d : ℝ)
+theorem saving_eq (d : ℕ) : saving d = (1 / (1000000:ℝ)^2) ^ d := by sorry
+theorem saving_pos (d : ℕ) : 0 < saving d := by sorry
+theorem saving_anti {d e : ℕ} (h : d ≤ e) : saving e ≤ saving d := by sorry
+def gapConstant := saving 3000000
+theorem gap_pos : 0 < gapConstant := by sorry
+theorem uniform_gain {V : Type} [Fintype V] {G : SimpleGraph V} {t : ℕ} {P : Finset V} (hg : G.IsAcyclic) (ht : MinSize G t) (ht0 : 0 < t) (hp : Pack G P) (hc : P.card = t) (h : 1/54 ≤ score (Fintype.card V) t (sols G t).card) : ∃ b ∉ P, (block G b).card ≤ 3000000 ∧ gapConstant ≤ Real.log ((relaxed G t b).card:ℝ) - Real.log ((sols G t).card:ℝ) := by sorry
+theorem pointwise {n t m : ℕ} (hs : HasStats n t m) (high : 1/54 ≤ score n t m) :
+    gapConstant / (t:ℝ) ≤ L - score n t m := by sorry
+theorem rate_of_max {N n t m : ℕ} (hN : 33000 ≤ N) (hs : HasStats n t m) (hn : n ≤ N) (hmax : ∀ i j a, HasStats i j a → i ≤ N → score i j a ≤ score n t m) : gapConstant / (N:ℝ) ≤ L - score n t m ∧ L - score n t m ≤ 90000 / (N:ℝ) := by sorry
+theorem sharp_rate {N : ℕ} (hN : 33000 ≤ N) :
+    ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (u : ℕ),
+      G.IsTree ∧ Fintype.card V ≤ N ∧ 0 < u ∧ MinSize G u ∧
+      let z := score (Fintype.card V) u (sols G u).card
+      (∀ i j a, HasStats i j a → i ≤ N → score i j a ≤ z) ∧
+      0 < gapConstant ∧ gapConstant / (N:ℝ) ≤ L - z ∧ L - z ≤ 90000 / (N:ℝ) := by sorry
+end Forest.Sharp
+end
+end
+
+-- Exact
+section
+noncomputable section
+open Finset Real
+open scoped Classical
+namespace Forest.Sharp
+theorem tangent_display {V : Type} {R : Finset V} {d : V → ℕ} {n t : ℕ} {B : ℝ} (ht : 0 < t) (htn : t ≤ n) (hb : B = (2*(n:ℝ)-t)/t) (hu : B ≤ 2916) (hd : ∀ x ∈ R, 0 < d x) (hbudget : (∑ x ∈ R, d x) + t ≤ n + R.card) : 0 ≤ Real.log B - 1 + 1/B ∧ Real.log B - 1 + 1/B ≤ 12 ∧ (∑ x ∈ R, Real.log (d x)) ≤ t * Real.log B / 2 + ((R.card:ℝ) - t/2) * (Real.log B - 1 + 1/B) := by sorry
+theorem many_exceptions {V : Type} [Fintype V] {G : SimpleGraph V} {t : ℕ} {P : Finset V}
+    (hg : G.IsAcyclic) (ht : MinSize G t) (ht0 : 0 < t) (hp : Pack G P) (hc : P.card = t)
+    (h : 1/54 ≤ score (Fintype.card V) t (sols G t).card) :
+    let C := popular G t 1000000
+    t + 500*C.card < 500*(uncovered G P C).card ∧
+    t < 1000*(uncovered G univ C \ P).card ∧
+    ∃ b ∉ P, (block G b).card ≤ 3000000 ∧ ∀ y ∈ C, ¬ G.Adj b y := by sorry
+theorem fraction_of_relaxed {V : Type} [Fintype V] {G : SimpleGraph V} {t : ℕ} {P : Finset V} (hg : G.IsAcyclic) (ht : MinSize G t) (ht0 : 0 < t) (hp : Pack G P) (hc : P.card = t) (h : 1/54 ≤ score (Fintype.card V) t (sols G t).card) : ∃ b ∉ P, (block G b).card ≤ 3000000 ∧ ((sols G t).card : ℝ) + gapConstant * (relaxed G t b).card ≤ (relaxed G t b).card := by sorry
+theorem exact_pointwise {n t m : ℕ} (hs : HasStats n t m) (high : 1/54 ≤ score n t m) :
+    gapConstant / (t:ℝ) ≤ log (exp L / exp (score n t m)) := by sorry
+theorem rounding {N : ℕ} (hn : 33000 ≤ N) :
+    let k := (N-12000)/4500
+    4 ≤ k ∧ 1500*(3*k+8) ≤ N ∧ N < 4500*k+16500 ∧ 4500*k+16500 ≤ 9000*k := by sorry
+theorem any_best_sharp {N : ℕ} (hN : 33000 ≤ N) {V : Type} [Fintype V]
+    {G : SimpleGraph V} {t : ℕ} (hg : G.IsTree) (hn : Fintype.card V ≤ N)
+    (ht : 0 < t) (hmin : MinSize G t)
+    (hmax : ∀ (W : Type) [Fintype W] (H : SimpleGraph W) (u : ℕ), H.IsTree →
+      Fintype.card W ≤ N → 0 < u → MinSize H u →
+      exp (score (Fintype.card W) u (sols H u).card) ≤
+        exp (score (Fintype.card V) t (sols G t).card)) :
+    let S_N := exp (score (Fintype.card V) t (sols G t).card)
+    0 < gapConstant ∧ gapConstant / (N:ℝ) ≤ log (exp L / S_N) ∧
+      log (exp L / S_N) ≤ 90000 / (N:ℝ) := by sorry
+end Forest.Sharp
+end
+end
+
+-- WeightDisplays
+section
+noncomputable section
+open Finset
+open scoped Classical
+namespace Forest.Sharp
+variable {I A : Type} {J : I → Type} {P R : Finset I} {S : Finset A} {K : ℝ}
+def symbolWeight (R : Finset I) (b : ∀ i, J i) (K : ℝ) (i : I) (y : J i) : ℝ :=
+  if i ∈ R ∨ y = b i then 1 else 1 / K
+def wordWeight (P R : Finset I) (b : ∀ i, J i) (K : ℝ) (u : ∀ i, J i) : ℝ :=
+  ∏ i ∈ P, symbolWeight R b K i (u i)
+theorem symbolWeight_pos (hk : 0 < K) (R : Finset I) (b : ∀ i, J i) (i : I) (y : J i) :
+    0 < symbolWeight R b K i y := by sorry
+theorem wordWeight_partition [∀ i, Fintype (J i)] (hr : R ⊆ P) (b : ∀ i, J i) (K : ℝ) : (∑ u : (∀ i : ↥P, J i.val), ∏ i : ↥P, symbolWeight R b K i.val (u i)) = (∏ i ∈ R, (Fintype.card (J i) : ℝ)) * ∏ i ∈ P \ R, (1 + ((Fintype.card (J i) : ℝ) - 1) / K) := by sorry
+theorem wordWeight_sum [∀ i, Fintype (J i)] {n : ℕ} (hk : 0 < K)
+    (hr : R ⊆ P) (b : ∀ i, J i) (f : A → ∀ i, J i)
+    (hi : Set.InjOn (fun D (i : ↥P) => f D i.val) ↑S)
+    (hn : ∑ i ∈ P, Fintype.card (J i) ≤ n) :
+    let U := ∏ i ∈ R, (Fintype.card (J i) : ℝ)
+    let Z := U * ∏ i ∈ P \ R, (1 + ((Fintype.card (J i) : ℝ) - 1) / K)
+    (∑ D ∈ S, wordWeight P R b K (f D)) ≤ Z ∧ Z ≤ Real.exp (n / K) * U := by sorry
+theorem mean_log_le_log_mean {w : A → ℝ} (hs : 0 < S.card) (hw : ∀ D ∈ S, 0 < w D) :
+    (∑ D ∈ S, Real.log (w D)) / S.card ≤ Real.log ((∑ D ∈ S, w D) / S.card) := by sorry
+theorem wordWeight_log [∀ i, DecidableEq (J i)] (hk : 1 ≤ K) (hs : 0 < S.card)
+    (b : ∀ i, J i) (f : A → ∀ i, J i)
+    (hm : ∀ i ∈ P \ R, K^2 * (((S.filter fun D => f D i ≠ b i).card) : ℝ) ≤ S.card) :
+    let w := fun D => wordWeight P R b K (f D)
+    Real.log ((∑ D ∈ S, w D) / S.card) ≥ (∑ D ∈ S, Real.log (w D)) / S.card ∧
+    (∑ D ∈ S, Real.log (w D)) / S.card ≥ -((P.card : ℝ) * Real.log K) / K^2 ∧
+    -((P.card : ℝ) * Real.log K) / K^2 ≥ -(P.card : ℝ) / K := by sorry
+variable {V : Type} [Fintype V] {G : SimpleGraph V} {t : ℕ} {Q : Finset V}
+theorem representative_encoding (ht : MinSize G t) (hp : Pack G Q) (hc : Q.card = t) : ∃ f : Finset V → ∀ x, ↥(block G x), Set.InjOn (fun D (x : ↥Q) => f D x.val) ↑(sols G t) ∧ ∀ D ∈ sols G t, ∀ x ∈ Q, ∀ y : ↥(block G x), (f D x = y ↔ y.val ∈ D) := by sorry
+theorem favourite_unique {B : Type} [DecidableEq B] (hk : 2 ≤ K) (hs : 0 < S.card) (g : A → B) {b c : B} (hb : K^2 * (((S.filter fun D => g D ≠ b).card) : ℝ) ≤ S.card) (hc : K^2 * (((S.filter fun D => g D ≠ c).card) : ℝ) ≤ S.card) : b = c := by sorry
+def packingWeight (G : SimpleGraph V) (Q : Finset V) (t : ℕ) (K : ℝ) (D : Finset V) : ℝ :=
+  ∏ x ∈ Q, if ∀ y ∈ popular G t K, G.Adj x y → y ∈ D then 1 else 1/K
+theorem packingWeight_encoding (ht : MinSize G t) (hp : Pack G Q) (hc : Q.card = t)
+    (hk : 2 ≤ K) :
+    let R' := uncovered G Q (popular G t K)
+    ∃ (b : ∀ x, ↥(block G x)) (f : Finset V → ∀ x, ↥(block G x)),
+      Set.InjOn (fun D (x : ↥Q) => f D x.val) ↑(sols G t) ∧
+      (∀ x ∈ Q \ R', K^2 * ((((sols G t).filter fun D => f D x ≠ b x).card) : ℝ)
+        ≤ (sols G t).card) ∧
+      ∀ D ∈ sols G t, packingWeight G Q t K D = wordWeight Q R' b K (f D) := by sorry
+theorem packingWeight_sum (ht : MinSize G t) (hp : Pack G Q) (hc : Q.card = t)
+    (hk : 2 ≤ K) :
+    let R' := uncovered G Q (popular G t K)
+    let U := ∏ x ∈ R', ((block G x).card : ℝ)
+    let Z := U * ∏ x ∈ Q \ R', (1 + (((block G x).card : ℝ) - 1) / K)
+    (∑ D ∈ sols G t, packingWeight G Q t K D) ≤ Z ∧
+      Z ≤ Real.exp ((Fintype.card V : ℝ) / K) * U := by sorry
+theorem packingWeight_log (ht : MinSize G t) (hp : Pack G Q) (hc : Q.card = t)
+    (hk : 2 ≤ K) :
+    let M := ((sols G t).card : ℝ)
+    let w := packingWeight G Q t K
+    Real.log ((∑ D ∈ sols G t, w D) / M) ≥ (∑ D ∈ sols G t, Real.log (w D)) / M ∧
+    (∑ D ∈ sols G t, Real.log (w D)) / M ≥ -((t : ℝ) * Real.log K) / K^2 ∧
+    -((t : ℝ) * Real.log K) / K^2 ≥ -(t : ℝ) / K := by sorry
+end Forest.Sharp
+end
+end
+
+-- EveryOrder
+section
+noncomputable section
+open Finset Real
+open scoped Classical
+namespace Forest.Sharp
+theorem two_vertex_stats : ∃ m, HasStats 2 2 m := by sorry
+theorem best_all {N : ℕ} (hN : 2 ≤ N) : ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (u : ℕ), G.IsTree ∧ Fintype.card V ≤ N ∧ 0 < u ∧ MinSize G u ∧ ∀ n t m, HasStats n t m → n ≤ N → score n t m ≤ score (Fintype.card V) u (sols G u).card := by sorry
+def treeValues (N : ℕ) : Set ℝ := {z | ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (t : ℕ),
+  G.IsTree ∧ Fintype.card V ≤ N ∧ 0 < t ∧ MinSize G t ∧
+  z = exp (score (Fintype.card V) t (sols G t).card)}
+theorem finite_max_exists {N : ℕ} (hN : 2 ≤ N) : ∃ x, IsGreatest (treeValues N) x := by sorry
+theorem finite_max_mono {N M : ℕ} (h : N ≤ M) {x y : ℝ}
+    (hx : IsGreatest (treeValues N) x) (hy : IsGreatest (treeValues M) y) : x ≤ y := by sorry
+theorem sharp_log_ratio {N : ℕ} (hN : 33000 ≤ N) {S_N : ℝ} (h : IsGreatest (treeValues N) S_N) : 0 < gapConstant ∧ gapConstant / (N:ℝ) ≤ log (exp L / S_N) ∧ log (exp L / S_N) ≤ 90000 / (N:ℝ) := by sorry
+theorem avoid_partition {V : Type} [Fintype V] (G : SimpleGraph V) (t : ℕ) (b : V) : avoid G t b ∅ = relaxed G t b ∧ avoid G t b (block G b) = relaxed G t b \ sols G t := by sorry
+theorem avoid_exact {V : Type} [Fintype V] (G : SimpleGraph V) (t : ℕ) (b : V) : (avoid G t b ∅).card = (relaxed G t b).card ∧ (avoid G t b (block G b)).card = (relaxed G t b).card - (sols G t).card := by sorry
+end Forest.Sharp
 end
 end
 
@@ -738,28 +892,12 @@ namespace Forest
 open Finset Real
 open scoped Classical
 variable {V : Type} [Fintype V] {G : SimpleGraph V} {P D : Finset V} {t : ℕ}
-theorem tight_blocks (hp : Pack G P) (hc : P.card = t) (hd : D ∈ sols G t) :
-    (∀ p ∈ P, ∃! y, y ∈ D ∧ G.Adj p y) ∧
-    (∀ y ∈ D, ∃ p ∈ P, G.Adj p y) := by sorry
+theorem tight_blocks (hp : Pack G P) (hc : P.card = t) (hd : D ∈ sols G t) : (∀ p ∈ P, ∃! y, y ∈ D ∧ G.Adj p y) ∧ (∀ y ∈ D, ∃ p ∈ P, G.Adj p y) := by sorry
 omit [Fintype V] in
 theorem relaxed_minimum (hp : Pack G P) (hc : P.card = t) {b : V} (hb : b ∉ P)
     (hd : ∀ x, x ≠ b → ∃ y ∈ D, G.Adj x y) : t ≤ D.card := by sorry
-theorem any_best_tree {k : ℕ} (hk : 0 < k) (hg : G.IsTree)
-    (hn : Fintype.card V ≤ 1500*(3*k+8)) (ht : 0 < t) (hmin : MinSize G t)
-    (hmax : ∀ (W : Type) [Fintype W] (H : SimpleGraph W) (u : ℕ), H.IsTree →
-      Fintype.card W ≤ 1500*(3*k+8) → 0 < u → MinSize H u →
-      exp (score (Fintype.card W) u (sols H u).card) ≤
-        exp (score (Fintype.card V) t (sols G t).card)) :
-    0 < log (1 + 1 / ((sols G t).card:ℝ)) / t ∧
-    log (1 + 1 / ((sols G t).card:ℝ)) / t ≤
-      log (exp L / exp (score (Fintype.card V) t (sols G t).card)) ∧
-    log (exp L / exp (score (Fintype.card V) t (sols G t).card)) ≤ 10/k := by sorry
-theorem epsilon_tree {ε : ℝ} (he : 0 < ε) :
-    ∃ (W : Type) (_ : Fintype W) (H : SimpleGraph W) (u : ℕ),
-      H.IsTree ∧ 0 < u ∧ MinSize H u ∧
-      (Fintype.card W:ℝ) ≤ 45000/ε + 16500 ∧
-      0 < log (exp L / exp (score (Fintype.card W) u (sols H u).card)) ∧
-      log (exp L / exp (score (Fintype.card W) u (sols H u).card)) < ε := by sorry
+theorem any_best_tree {k : ℕ} (hk : 0 < k) (hg : G.IsTree) (hn : Fintype.card V ≤ 1500*(3*k+8)) (ht : 0 < t) (hmin : MinSize G t) (hmax : ∀ (W : Type) [Fintype W] (H : SimpleGraph W) (u : ℕ), H.IsTree → Fintype.card W ≤ 1500*(3*k+8) → 0 < u → MinSize H u → exp (score (Fintype.card W) u (sols H u).card) ≤ exp (score (Fintype.card V) t (sols G t).card)) : 0 < log (1 + 1 / ((sols G t).card:ℝ)) / t ∧ log (1 + 1 / ((sols G t).card:ℝ)) / t ≤ log (exp L / exp (score (Fintype.card V) t (sols G t).card)) ∧ log (exp L / exp (score (Fintype.card V) t (sols G t).card)) ≤ 10/k := by sorry
+theorem epsilon_tree {ε : ℝ} (he : 0 < ε) : ∃ (W : Type) (_ : Fintype W) (H : SimpleGraph W) (u : ℕ), H.IsTree ∧ 0 < u ∧ MinSize H u ∧ (Fintype.card W:ℝ) ≤ 45000/ε + 16500 ∧ 0 < log (exp L / exp (score (Fintype.card W) u (sols H u).card)) ∧ log (exp L / exp (score (Fintype.card W) u (sols H u).card)) < ε := by sorry
 theorem exact_degree_budget [DecidableRel G.Adj] (hg : G.IsAcyclic) (ht : MinSize G t)
     (hp : Pack G P) (hc' : P.card = t) :
     let R := P ∩ free G t
@@ -767,25 +905,14 @@ theorem exact_degree_budget [DecidableRel G.Adj] (hg : G.IsAcyclic) (ht : MinSiz
     let Q := R \ A
     2*A.card + Q.card + (t - R.card - A.card) = t ∧
       (∑ x ∈ Q, (G.degree x - 1)) ≤ t - 2 := by sorry
-theorem loss_product {V : Type} {A R : Finset V} {d : V → ℕ} {n t m : ℕ}
-    (ht : 0 < t) (htn : t ≤ n) (hd : ∀ x ∈ R, 0 < d x) (ha : A ⊆ R)
-    (hsize : A.card + R.card ≤ t)
-    (hsum : (∑ x ∈ R, d x) + (t - R.card) ≤ n)
-    (hm : Real.log m ≤ ∑ x ∈ R, Real.log (d x)) :
-    (exp (score n t m))^(2*t) ≤ ∏ x ∈ R \ A, (d x : ℝ)^2 / (2 * (d x : ℝ) - 1) := by sorry
+theorem loss_product {V : Type} {A R : Finset V} {d : V → ℕ} {n t m : ℕ} (ht : 0 < t) (htn : t ≤ n) (hd : ∀ x ∈ R, 0 < d x) (ha : A ⊆ R) (hsize : A.card + R.card ≤ t) (hsum : (∑ x ∈ R, d x) + (t - R.card) ≤ n) (hm : Real.log m ≤ ∑ x ∈ R, Real.log (d x)) : (exp (score n t m))^(2*t) ≤ ∏ x ∈ R \ A, (d x : ℝ)^2 / (2 * (d x : ℝ) - 1) := by sorry
 theorem pointwise_loss {d : ℕ} (hd : 0 < d) :
     ((d:ℝ)^2 / (2*(d:ℝ)-1))^2 ≤ (9/5:ℝ)^(d-1) := by sorry
 theorem positive_minimum_iff :
     (∃ u, 0 < u ∧ MinSize G u) ↔ Nonempty V ∧ ∀ x, ∃ y, G.Adj x y := by sorry
-theorem component_average {n₁ n₂ t₁ t₂ : ℝ} (h : 0 < t₁) (h' : 0 < t₂) :
-    (2*(n₁+n₂)-(t₁+t₂))/(t₁+t₂) =
-      (t₁*((2*n₁-t₁)/t₁) + t₂*((2*n₂-t₂)/t₂))/(t₁+t₂) := by sorry
-theorem few_free_power (ht : MinSize G t) (ht0 : 0 < t) (hp : Pack G P)
-    (hc : P.card = t) (h : 2 * (P ∩ free G t).card ≤ t) :
-    ((sols G t).card : ℝ)^2 ≤ ((2 * (Fintype.card V : ℝ) - t) / t)^t := by sorry
-theorem degree_step_ratio {u : ℝ} (h : 3 ≤ u) :
-    4*u^2*(2*u+1) - 3*(u+1)^2*(2*u-1) = (2*u-5)*u^2+3 ∧
-    ((u+1)^2/(2*(u+1)-1)) / (u^2/(2*u-1)) ≤ 4/3 := by sorry
+theorem component_average {n₁ n₂ t₁ t₂ : ℝ} (h : 0 < t₁) (h' : 0 < t₂) : (2*(n₁+n₂)-(t₁+t₂))/(t₁+t₂) = (t₁*((2*n₁-t₁)/t₁) + t₂*((2*n₂-t₂)/t₂))/(t₁+t₂) := by sorry
+theorem few_free_power (ht : MinSize G t) (ht0 : 0 < t) (hp : Pack G P) (hc : P.card = t) (h : 2 * (P ∩ free G t).card ≤ t) : ((sols G t).card : ℝ)^2 ≤ ((2 * (Fintype.card V : ℝ) - t) / t)^t := by sorry
+theorem degree_step_ratio {u : ℝ} (h : 3 ≤ u) : 4*u^2*(2*u+1) - 3*(u+1)^2*(2*u-1) = (2*u-5)*u^2+3 ∧ ((u+1)^2/(2*(u+1)-1)) / (u^2/(2*u-1)) ≤ 4/3 := by sorry
 omit [Fintype V] in
 theorem positive_summand {A R : Finset V} {d : V → ℕ} {n m : ℕ}
     (ht : 0 < t) (htn : t ≤ n) (hd : ∀ x ∈ R, 0 < d x) (ha : A ⊆ R)
@@ -796,27 +923,14 @@ theorem positive_summand {A R : Finset V} {d : V → ℕ} {n m : ℕ}
     ∃ x ∈ R \ A, 0 < 2*(d x:ℝ)/sqrt B - 1 - 1/B ∧
       sqrt B < 2*(d x:ℝ) ∧ 2*(d x:ℝ) ≤ 2*(t:ℝ) := by sorry
 namespace FourLeg
-theorem figure_blocks :
-    tree.neighborFinset 1 = {0,2} ∧ tree.neighborFinset 2 = {1,3} ∧
-    tree.neighborFinset 5 = {4,6} ∧ tree.neighborFinset 6 = {5} ∧
-    tree.neighborFinset 8 = {7,9} ∧ tree.neighborFinset 9 = {8} ∧
-    tree.neighborFinset 11 = {10,12} ∧ tree.neighborFinset 12 = {11} := by sorry
-theorem central_set :
-    ({1,2,4,5,7,8,10,11} : Finset Vertex) ∈ rooted tree 8 4 ∧
-    (4 : Vertex) ∉ packing ∧ (3 : Vertex) ∉ packing := by sorry
+theorem figure_blocks : tree.neighborFinset 1 = {0,2} ∧ tree.neighborFinset 2 = {1,3} ∧ tree.neighborFinset 5 = {4,6} ∧ tree.neighborFinset 6 = {5} ∧ tree.neighborFinset 8 = {7,9} ∧ tree.neighborFinset 9 = {8} ∧ tree.neighborFinset 11 = {10,12} ∧ tree.neighborFinset 12 = {11} := by sorry
+theorem central_set : ({1,2,4,5,7,8,10,11} : Finset Vertex) ∈ rooted tree 8 4 ∧ (4 : Vertex) ∉ packing ∧ (3 : Vertex) ∉ packing := by sorry
 end FourLeg
 namespace Sep
-theorem seed_strict :
-    log 30 < 5 ∧
-    (1:ℝ)/54 < 1 - 100000/101987 - 5/8008 ∧
-    1 - 100000/101987 - 5/8008 < score 13 8 30 - log 30 / 8008 ∧
-    ∃ m, HasStats 13013 8008 m ∧ score 13 8 30 - log 30 / 8008 ≤ score 13013 8008 m := by sorry
-theorem cost_constants :
-    (4:ℝ)^2*(9/5)*2916^2 < (53/20)^20 ∧ (53:ℝ)/20 < (21/20)^20 ∧
-    log (4*2916*sqrt (9/5)) < 200*log (21/20) ∧ 200*log (21/20) ≤ 10 := by sorry
-theorem strict_cost {r z : ℝ} (hl : 1 ≤ r) (hu : r ≤ 2916) (hz : z ≤ Real.log (9/5)/4) :
-    log 4 + 2*z + log r - 1 + 3/r < 10 ∧
-    (3 ≤ r → log 4 + 2*z + log r - 1 + 3/r ≤ log (4*2916*sqrt (9/5))) := by sorry
+theorem seed_strict : log 30 < 5 ∧ (1:ℝ)/54 < 1 - 100000/101987 - 5/8008 ∧ 1 - 100000/101987 - 5/8008 < score 13 8 30 - log 30 / 8008 ∧ ∃ m, HasStats 13013 8008 m ∧ score 13 8 30 - log 30 / 8008 ≤ score 13013 8008 m := by sorry
+set_option maxRecDepth 4000 in
+theorem cost_constants : (4:ℝ)^2*(9/5)*2916^2 < (53/20)^20 ∧ (53:ℝ)/20 < (21/20)^20 ∧ log (4*2916*sqrt (9/5)) < 200*log (21/20) ∧ 200*log (21/20) ≤ 10 := by sorry
+theorem strict_cost {r z : ℝ} (hl : 1 ≤ r) (hu : r ≤ 2916) (hz : z ≤ Real.log (9/5)/4) : log 4 + 2*z + log r - 1 + 3/r < 10 ∧ (3 ≤ r → log 4 + 2*z + log r - 1 + 3/r ≤ log (4*2916*sqrt (9/5))) := by sorry
 end Sep
 namespace DoubleHub
 theorem connected : tree.Connected := by sorry

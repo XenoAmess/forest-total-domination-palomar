@@ -1,9 +1,12 @@
 module
 
-public import Forest
+public import Exact
+public import WeightDisplays
+public import EveryOrder
 
-/-! Explicit consequences used in the v1 text. The score equals log λ. -/
 @[expose] public section
+
+/-! Consequences from the first two versions, now checked with the sharp bound. -/
 noncomputable section
 namespace Forest
 open Finset Real
@@ -313,6 +316,7 @@ theorem seed_strict :
   norm_num at hl ⊢
   linarith
 
+set_option maxRecDepth 4000 in
 theorem cost_constants :
     (4:ℝ)^2*(9/5)*2916^2 < (53/20)^20 ∧ (53:ℝ)/20 < (21/20)^20 ∧
     log (4*2916*sqrt (9/5)) < 200*log (21/20) ∧ 200*log (21/20) ≤ 10 := by
